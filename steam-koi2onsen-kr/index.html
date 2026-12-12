@@ -42,6 +42,10 @@
     .topbar-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .logo-mini { display:flex; align-items:center; gap:9px; font:1.4rem/1 var(--title); color:var(--rust); white-space:nowrap; }
     .logo-mini img { width:30px; height:auto; flex-shrink:0; }
+    .logo-mini { min-width:0; }
+    .topbar-inner .btn-b { flex-shrink:0; }
+    .logo-mini .ttl { display:flex; flex-wrap:wrap; column-gap:.3em; height:1.2em; line-height:1.2; overflow:hidden; min-width:0; }
+    .logo-mini .ttl span { white-space:nowrap; min-width:0; }
     .btn-b { display:inline-flex; align-items:center; gap:8px; padding:4px 2px; border:0; background:none; font:1.2rem/1 var(--title); color:var(--rust); white-space:nowrap; transition:transform .15s; }
     .btn-b img { width:32px; height:32px; filter:drop-shadow(0 1px 2px #0003); }
     .btn-b:hover { transform:translateY(-2px); }
@@ -195,16 +199,15 @@
       .album .deco { right:-8px; width:50px; }
       .petal.hide-sm { display:none; }
     }
-    @media (max-width:480px) { .logo-mini { min-width:0; } .logo-mini span { overflow:hidden; text-overflow:ellipsis; font-size:1rem; } .btn-b { font-size:.95rem; } .btn-b img { width:28px; height:28px; } }
-    @media (max-width:359px) { .logo-mini span { display:none; } }
+    @media (max-width:480px) { .bb-more { display:none; } .logo-mini { min-width:0; } .logo-mini span { overflow:hidden; text-overflow:ellipsis; font-size:1rem; } .btn-b { font-size:.95rem; } .btn-b img { width:28px; height:28px; } }
     @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="logo-mini" href="#top" aria-label="맨 위로"><img src="assets/flower-sakura.png" alt="" width="67" height="64"><span>사랑이 오는 온천 이야기 VR</span></a>
-      <a class="btn-b" href="/"><img src="assets/btn-b.png" alt="" width="40" height="40">다른 게임 보기</a>
+      <a class="logo-mini" href="#top" aria-label="맨 위로"><img src="assets/flower-sakura.png" alt="" width="67" height="64"><span class="ttl"><span>사랑이 오는 온천 이야기 VR</span><span>한글패치</span></span></a>
+      <a class="btn-b" href="/"><img src="assets/btn-b.png" alt="" width="40" height="40">다른 게임<span class="bb-more"> 보기</span></a>
     </div>
   </header>
 
