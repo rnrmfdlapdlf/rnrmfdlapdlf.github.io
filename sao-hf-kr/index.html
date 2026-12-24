@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>소드 아트 온라인 Re: 할로우 프래그먼트 한글패치 - SWORD ART ONLINE Re: Hollow Fragment (Steam)</title>
+  <meta name="description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment(소드 아트 온라인 Re: 할로우 프래그먼트)」 한글패치. 게임 폴더를 패처에 끌어다 놓기만 하면 대사·퀘스트·아이템·메뉴 한글화가 적용됩니다.">
+  <link rel="canonical" href="https://rnrmfdlapdlf.github.io/sao-hf-kr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rnrmfdlapdlf의 프로젝트">
+  <meta property="og:title" content="소드 아트 온라인 Re: 할로우 프래그먼트 한글패치">
+  <meta property="og:description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment」 한글패치. 게임 폴더를 끌어다 놓으면 패치가 적용됩니다.">
+  <meta property="og:url" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/">
+  <meta property="og:image" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c97e2'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23ffd56f' stroke-width='2'/%3E%3Cpath d='M10 21L22 11M18 10h4v4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/fonts/gyeonggi-title.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --sky:#2c97e2; --sky-deep:#1c6fb5; --sky-pale:#e6f3fc; --teal:#2aa3b5; --teal-deep:#1d7f90;
+      --paper:#f7f8fa; --gray:#e1e0de; --gray-deep:#c5c8cc; --ink:#3a3d44; --mute:#6b7280; --gold:#ffd56f; --gold-deep:#e8a92a; --navy:#0f3876;
+      --title:"GyeonggiTitle", "Malgun Gothic", sans-serif;
+      --body:"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font:1rem/1.8 var(--body); background:var(--sky-pale); }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; }
+    a:focus-visible { outline:3px solid var(--gold-deep); outline-offset:4px; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+
+    /* 상단 바: 게임 메뉴의 줄무늬 제목 막대 */
+    .topbar { position:sticky; top:0; z-index:10; background:repeating-linear-gradient(#fff 0 3px, #eef0f1 3px 5px); border-bottom:2px solid var(--gray-deep); box-shadow:0 4px 12px #1c4a7a33; }
+    .topbar-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .logo-mini { display:flex; align-items:center; gap:12px; min-width:0; font:1.25rem/1 var(--title); color:var(--ink); white-space:nowrap; }
+    .logo-mini img { display:block; height:34px; width:auto; flex-shrink:0; filter:drop-shadow(0 0 1px #1c6fb5) drop-shadow(0 0 1px #1c6fb5) drop-shadow(0 0 2px #1c6fb5); }
+    .logo-mini span { overflow:hidden; text-overflow:ellipsis; }
+    .btn-b { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; padding:4px 2px; font:1.2rem/1 var(--title); color:var(--ink); white-space:nowrap; transition:transform .15s; }
+    .btn-b img { width:32px; height:32px; filter:drop-shadow(0 1px 2px #0005); }
+    .btn-b:hover { transform:translateY(-2px); }
+
+    /* 히어로: 아인크라드 */
+    .hero { position:relative; overflow:hidden; border-bottom:4px solid #fff; box-shadow:0 4px 0 var(--sky);
+      background:linear-gradient(#ffffff00 60%, #e6f3fcc0), url("assets/bg-aincrad.jpg") center/cover; }
+    .hero-inner { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.04fr); gap:44px; align-items:center; padding:44px 0 72px; }
+    .logo { margin:0; }
+    .logo img { display:block; width:min(100%, 560px); height:auto; margin-inline:auto; filter:drop-shadow(0 3px 8px #0b3a7a66); }
+
+    /* 게임 창: 흰 바탕 + 회색 테두리 */
+    .window { position:relative; border:2px solid #fff; border-radius:6px; background:var(--paper); box-shadow:0 0 0 1px var(--gray-deep), 0 8px 20px #0b3a7a40; }
+    .window::before { content:""; position:absolute; right:10px; top:10px; width:10px; height:10px; background:var(--gold); transform:rotate(45deg); }
+    .intro { margin-top:20px; padding:20px 28px; word-break:keep-all; }
+    .intro p { margin:0; }
+
+    .actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:22px; }
+    .pad-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:0 18px; border:2px solid #fff; border-radius:28px; background:repeating-linear-gradient(#fff 0 3px, #e9ebec 3px 5px); box-shadow:0 0 0 1px var(--gray-deep), 0 4px 0 #9aa4ad, 0 8px 14px #0b3a7a40; font:1.25rem/1 var(--title); color:var(--ink); white-space:nowrap; transition:transform .15s; }
+    .pad-btn:last-child { background:linear-gradient(#ffeab0, var(--gold)); box-shadow:0 0 0 1px var(--gold-deep), 0 4px 0 #b9821a, 0 8px 14px #0b3a7a40; }
+    .pad-btn img { width:34px; height:34px; filter:drop-shadow(0 2px 2px #0004); }
+    .pad-btn:hover { transform:translateY(-2px); }
+    .pad-btn.is-pending { cursor:default; filter:grayscale(.5); opacity:.85; }
+    .pad-btn.is-pending:hover { transform:none; }
+
+    .art { margin:0; padding:10px; }
+    .art img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+    .art figcaption { margin:8px 0 0; font:1rem/1.4 var(--title); letter-spacing:4px; text-align:center; color:var(--sky-deep); }
+
+    /* 본문: 하늘색 바탕에 흰 마름모 */
+    .base { position:relative; padding-bottom:20px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 22l10 10-10 10-10-10z' fill='%23ffffff' fill-opacity='.55'/%3E%3Cpath d='M0 0l5 5-5 5-5-5zM64 0l5 5-5 5-5-5zM0 64l5 5-5 5-5-5zM64 64l5 5-5 5-5-5z' fill='%23ffffff' fill-opacity='.4'/%3E%3C/svg%3E") 0 0/64px 64px,
+        linear-gradient(#e6f3fc, #cfe8f8); }
+    section.block { padding:60px 0 0; scroll-margin-top:30px; }
+    section.block + section.block::before { content:""; display:block; height:14px; margin:0 0 54px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M20 0l7 7-7 7-7-7z' fill='%23ffd56f' stroke='%23e8a92a'/%3E%3C/svg%3E") center/40px 14px no-repeat,
+        linear-gradient(#fff, #fff) 50% 4px/calc(100% - 80px) 2px no-repeat,
+        linear-gradient(#fff, #fff) 50% 8px/calc(100% - 80px) 2px no-repeat; }
+    .section-title { display:flex; align-items:center; gap:12px; margin:0 0 10px; font:1.9rem/1.2 var(--title); font-weight:normal; letter-spacing:2px; color:var(--navy); text-shadow:0 2px 0 #fff; }
+    .section-title::before { content:""; width:18px; height:18px; flex-shrink:0; background:var(--gold); border:2px solid var(--gold-deep); transform:rotate(45deg) scale(.8); }
+    .section-lead { margin:6px 0 26px; padding-left:32px; color:#3d5a78; word-break:keep-all; }
+
+    .stats { display:flex; flex-wrap:wrap; gap:14px; margin:0 0 26px; padding:0; list-style:none; }
+    .stat { display:flex; align-items:center; gap:10px; padding:6px 18px 6px 8px; border:2px solid #fff; border-radius:24px; background:var(--paper); box-shadow:0 0 0 1px var(--gray-deep), 0 3px 0 #9aa4ad; }
+    .stat b { padding:2px 12px; border-radius:14px; background:var(--teal); font:.9rem/1.4 var(--title); color:#fff; font-weight:normal; }
+    .stat span { font:1.35rem/1 var(--title); letter-spacing:1px; color:var(--ink); }
+
+    /* 패치 기능 */
+    .features { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px 22px; margin:0; padding:0; list-style:none; }
+    .feature { height:100%; padding:0 0 18px; overflow:hidden; }
+    .feature::before { display:none; }
+    .feature .bar { margin:0 0 12px; padding:7px 16px; background:linear-gradient(90deg, var(--teal), #53bfce); font:1rem/1.3 var(--title); color:#fff; letter-spacing:2px; }
+    .feature h3 { margin:0; padding:0 20px; font:1.25rem/1.3 var(--title); font-weight:normal; color:var(--sky-deep); }
+    .feature p { margin:6px 0 0; padding:0 20px; font-size:.95rem; line-height:1.7; word-break:keep-all; }
+    .feature .bar { margin:0 0 12px; padding:7px 16px; }
+
+    /* 캐릭터 */
+    .chars { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:24px; margin:0; padding:0; list-style:none; }
+    .char { display:grid; grid-template-columns:170px minmax(0, 1fr); gap:22px; align-items:stretch; height:100%; padding:0 24px 0 0; overflow:hidden; }
+    .char::before { display:none; }
+    .portrait { position:relative; margin:0; background:linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, #fff), color-mix(in srgb, var(--c) 6%, #fff)); border-right:3px solid var(--c); overflow:hidden; min-height:230px; }
+    .portrait::after { content:""; position:absolute; inset:0; background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 8l12 12-12 12-12-12z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E") 0 0/40px 40px; pointer-events:none; }
+    .portrait img { position:absolute; z-index:1; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0 0; }
+    .char-body { padding:20px 0 22px; }
+    .char-name { margin:0; font:1.8rem/1.2 var(--title); font-weight:normal; color:var(--ink); }
+    .char-en { display:block; margin-top:4px; font:.8rem/1 var(--body); letter-spacing:3px; color:var(--c); font-weight:700; }
+    .char-line { position:relative; height:10px; margin:12px 0 0;
+      background:
+        linear-gradient(var(--c), var(--c)) 50% 2px/calc(100% - 30px) 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) 50% 6px/calc(100% - 30px) 2px no-repeat; }
+    .char-line::before, .char-line::after { content:""; position:absolute; top:1px; width:8px; height:8px; background:var(--c); transform:rotate(45deg); }
+    .char-line::before { left:2px; }
+    .char-line::after { right:2px; }
+    .char-quote { margin:12px 0 0; font:1.05rem/1.55 var(--title); color:var(--c); word-break:keep-all; }
+    .char-quote::before { content:"「"; } .char-quote::after { content:"」"; }
+    .char-desc { margin:8px 0 0; font-size:.95rem; line-height:1.8; word-break:keep-all; }
+
+    .sub-title { display:flex; align-items:center; gap:12px; margin:44px 0 18px; font:1.35rem/1.2 var(--title); font-weight:normal; letter-spacing:2px; color:var(--navy); text-shadow:0 2px 0 #fff; }
+    .sub-title::after { content:""; flex:1; height:3px; background:linear-gradient(90deg, #fff, #fff0); }
+    .others { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; margin:0; padding:0; list-style:none; }
+    .other { display:grid; grid-template-columns:64px minmax(0, 1fr); gap:12px; align-items:start; height:100%; padding:12px 14px 14px 12px; border-left:5px solid var(--c); }
+    .other::before { display:none; }
+    .other img { width:64px; height:64px; border-radius:8px; background:color-mix(in srgb, var(--c) 18%, #fff); object-fit:cover; }
+    .other h4 { margin:0; font:1.15rem/1.3 var(--title); font-weight:normal; color:var(--ink); }
+    .other h4 small { display:block; font:.7rem/1.2 var(--body); letter-spacing:2px; color:var(--c); font-weight:700; }
+    .other p { grid-column:1 / -1; margin:0; font-size:.88rem; line-height:1.7; color:#555a63; word-break:keep-all; }
+
+    /* 패치 방법 */
+    .steps { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:44px 22px; margin:0; padding:0; list-style:none; counter-reset:step; }
+    .step { padding:44px 22px 24px; text-align:center; counter-increment:step; }
+    .step::before { display:none; }
+    .step::after { display:none; }
+    .step-num { position:absolute; left:50%; top:-28px; transform:translateX(-50%); width:56px; height:56px; display:grid; place-items:center; padding-bottom:2px; font:1.5rem/1 var(--title); color:#5a3d00; background:linear-gradient(#ffeab0, var(--gold)); border:3px solid #fff; border-radius:50%; box-shadow:0 0 0 1px var(--gold-deep), 0 3px 6px #0b3a7a50; }
+    .step-num::before { content:counter(step); }
+    .step h3 { margin:0 0 6px; font:1.35rem/1.3 var(--title); font-weight:normal; color:var(--sky-deep); }
+    .step p { margin:0; font-size:.95rem; word-break:keep-all; }
+    .step b { color:#c27a00; }
+    .drop { display:grid; place-items:center; height:64px; margin:14px auto 0; max-width:240px; border:2px dashed var(--sky); border-radius:8px; background:var(--sky-pale); font:1rem/1 var(--title); letter-spacing:1px; color:var(--sky-deep); }
+    .notes { margin:34px 0 0; padding:16px 22px 16px 44px; border-radius:6px; background:#ffffffb0; border:2px dashed var(--sky); font-size:.95rem; color:#3d4a5a; word-break:keep-all; }
+    .notes li + li { margin-top:4px; }
+
+    footer { margin-top:80px; padding:28px 0 30px; background:var(--paper); border-top:3px solid var(--sky); }
+    footer p { margin:0; font-size:.88rem; color:var(--mute); word-break:keep-all; }
+    footer p + p { margin-top:4px; }
+
+    @media (max-width:980px) {
+      .hero-inner { grid-template-columns:1fr; gap:36px; padding:34px 0 56px; }
+      .art { max-width:640px; }
+      .features { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .chars { grid-template-columns:1fr; }
+      .others { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns:1fr; gap:54px; max-width:560px; }
+    }
+    @media (max-width:640px) {
+      .wrap { width:calc(100% - 32px); }
+      .features, .others { grid-template-columns:1fr; }
+      .intro { padding:18px 20px; }
+      .actions { gap:10px; }
+      .pad-btn { padding:0 10px; font-size:1.1rem; }
+      .section-title { font-size:1.55rem; }
+      .section-lead { padding-left:0; }
+      .char { grid-template-columns:120px minmax(0, 1fr); gap:14px; padding-right:16px; }
+      .portrait { min-height:200px; }
+      .char-name { font-size:1.5rem; }
+      .btn-b { font-size:1.05rem; }
+      .logo-mini span { font-size:1.05rem; }
+    }
+    @media (max-width:480px) { .logo-mini span { font-size:.82rem; } .btn-b { font-size:.95rem; } .btn-b img { width:28px; height:28px; } .bb-more { display:none; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo-mini" href="#top" aria-label="맨 위로"><span>소드 아트 온라인 Re: 할로우 프래그먼트</span></a>
+      <a class="btn-b" href="/"><img src="assets/btn-b.png" alt="" width="96" height="96">다른 게임<span class="bb-more"> 보기</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="game-title">
+      <div class="wrap hero-inner">
+        <div>
+          <h1 class="logo" id="game-title"><img src="assets/logo.png" alt="SWORD ART ONLINE Re: Hollow Fragment 소드 아트 온라인 Re: 할로우 프래그먼트" width="1200" height="369"></h1>
+          <div class="window intro">
+            <p>아인크라드 75층 결전 이후, 이야기가 둘로 갈라지는 또 하나의 SAO. 숨겨진 영역 「할로우 에리어」에서 키리토와 동료들이 펼치는 모험을 이제 한국어로 즐겨 보세요.</p>
+          </div>
+          <div class="actions">
+            <a class="pad-btn" href="https://github.com/rnrmfdlapdlf/sao-hf-kr" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소 (새 탭)"><img src="assets/btn-y.png" alt="" width="96" height="96">GitHub</a>
+            <span class="pad-btn is-pending" aria-disabled="true"><img src="assets/btn-a.png" alt="" width="96" height="96">준비 중</span>
+          </div>
+        </div>
+        <figure class="art window">
+          <img src="assets/art-aincrad.jpg" alt="구름바다 위에 떠 있는 부유성 아인크라드" width="1000" height="562" fetchpriority="high">
+          <figcaption>AINCRAD</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="base">
+      <section class="block wrap" aria-labelledby="features-title">
+        <h2 class="section-title" id="features-title">패치 기능</h2>
+        <p class="section-lead">스토리와 이벤트부터 퀘스트, 아이템, 메뉴까지 게임 전반을 한국어로 옮깁니다.</p>
+        <ul class="stats" aria-label="패치 정보">
+          <li class="stat"><b>대상</b><span>Steam판</span></li>
+          <li class="stat"><b>언어</b><span>한국어</span></li>
+          
+        </ul>
+        <ul class="features">
+          <li><div class="window feature"><p class="bar">이야기</p><h3>대사·선택지</h3><p>본편 스토리와 이벤트, 파트너와의 대화, 선택지까지</p></div></li>
+          <li><div class="window feature"><p class="bar">의뢰</p><h3>퀘스트·할로우 미션</h3><p>퀘스트 제목·설명·진행 안내와 할로우 미션의 목표</p></div></li>
+          <li><div class="window feature"><p class="bar">장비</p><h3>아이템·스킬</h3><p>무기와 방어구, 아이템 효과, 소드 스킬 이름과 설명</p></div></li>
+          <li><div class="window feature"><p class="bar">시스템</p><h3>메뉴·안내</h3><p>상태창, 상점, 저장 안내, 시스템 로그와 도움말</p></div></li>
+          <li><div class="window feature"><p class="bar">지도</p><h3>지역·층 이름</h3><p>아인크라드 각 층과 할로우 에리어의 지역 이름, 이동 안내</p></div></li>
+          <li><div class="window feature"><p class="bar">추가</p><h3>동영상 자막·DLC</h3><p>동영상 자막과 추가 콘텐츠(DLC) 안내</p></div></li>
+        </ul>
+      </section>
+
+      <section class="block wrap" aria-labelledby="chars-title">
+        <h2 class="section-title" id="chars-title">캐릭터</h2>
+        <p class="section-lead">할로우 에리어에서 키리토와 함께 싸우는 사람들</p>
+        <ul class="chars">
+          <li class="window char" style="--c:#4a5a8c"><figure class="portrait"><img src="images/chars/kirito.webp" alt="키리토" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">키리토<span class="char-en">KIRITO</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">난 키리가야 카즈토. 아, 나이는 16살…… 일 거야.</p><p class="char-desc">SAO를 클리어한 공략조의 최강 검사. 《검은 검사》라 불리는 이 이야기의 주인공이에요. 차분하고 담백하게 말하지만, 모르는 사람에게는 예의를 갖춰요.</p></div></li>
+          <li class="window char" style="--c:#d9692a"><figure class="portrait"><img src="images/chars/asuna.webp" alt="아스나" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">아스나<span class="char-en">ASUNA</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">처음 뵙겠습니다. 저는 혈맹기사단 부단장 아스나입니다.</p><p class="char-desc">혈맹기사단의 부단장으로 이름을 날린 야무진 검사. 다정하지만 화가 나면 말투가 딱딱해져요. 유이에게는 엄마 같은 존재예요.</p></div></li>
+          <li class="window char" style="--c:#c9772a"><figure class="portrait"><img src="images/chars/silica.webp" alt="시리카" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">시리카<span class="char-en">SILICA</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">피나는 실은 제가 현실에서 키우는 고양이와 같은 이름이에요.</p><p class="char-desc">작은 용 피나와 함께 다니는 밝고 예의 바른 소녀. 키리토를 「키리토 씨」라고 불러요. 어서 어른이 되고 싶다고 말하곤 해요.</p></div></li>
+          <li class="window char" style="--c:#d84f86"><figure class="portrait"><img src="images/chars/lisbeth.webp" alt="리즈벳" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">리즈벳<span class="char-en">LISBETH</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">내가 대장간을 하는 것도 상대가 기뻐해 줬으면 해서니까.</p><p class="char-desc">무기를 만들고 고치는 대장장이. 시원시원하고 장난기가 넘치며, 타박을 잘 주면서도 정이 깊어요. 현실의 이름은 시노자키 리카예요.</p></div></li>
+          <li class="window char" style="--c:#2f9e55"><figure class="portrait"><img src="images/chars/leafa.webp" alt="리파" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">리파<span class="char-en">LEAFA</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">뭐라고 할까, ALO하고는 거리 사람들의 분위기가 전혀 달라.</p><p class="char-desc">키리토의 여동생. 다른 게임을 하다가 이 세계로 들어왔어요. 활기찬 말투로 키리토를 「오빠」라고 부르고, 검도 실력도 대단해요.</p></div></li>
+          <li class="window char" style="--c:#1f93b8"><figure class="portrait"><img src="images/chars/sinon.webp" alt="시논" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">시논<span class="char-en">SINON</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">……내가 잊어버리고 싶은, 하지만 잊을 수 없는 과거 얘기.</p><p class="char-desc">쿨하고 말수가 적은 소녀. 비꼬는 농담을 잘하고, 부끄러우면 말이 더 짧아져요. 상담용 테스트를 받던 중에 이 세계로 들어왔어요.</p></div></li>
+          <li class="window char" style="--c:#2a7bc2"><figure class="portrait"><img src="images/chars/philia.webp" alt="필리아" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">필리아<span class="char-en">PHILIA</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">그래서 트레저 헌터가 되기로 했어.</p><p class="char-desc">스스로 길을 정한 트레저 헌터. 처음에는 키리토를 경계하며 딱딱하게 대하지만, 함께하는 동안 점점 말투가 부드러워져요.</p></div></li>
+          <li class="window char" style="--c:#6b62c9"><figure class="portrait"><img src="images/chars/yui.webp" alt="유이" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">유이<span class="char-en">YUI</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">저는 본래 플레이어의 정신 케어를 하는 존재였어요.</p><p class="char-desc">플레이어의 마음을 돌보기 위해 만들어진 AI. 키리토와 아스나를 「아빠」, 「엄마」라고 부르며 가족처럼 지내요. 또박또박한 말투로 시스템을 설명해 줘요.</p></div></li>
+          <li class="window char" style="--c:#7a6bb8"><figure class="portrait"><img src="images/chars/strea.webp" alt="스트레아" width="700" height="900" loading="lazy"></figure><div class="char-body"><h3 class="char-name">스트레아<span class="char-en">STREA</span></h3><div class="char-line" aria-hidden="true"></div><p class="char-quote">자, 자, 뭐니 뭐니 해도 어른스러운 매력이 있고.</p><p class="char-desc">상담용으로 만들어진 인공 지능으로, 할로우 에리어에서 키리토 일행과 만나요. 느긋하고 거리낌 없는 성격에 감탄이 많아요.</p></div></li>
+        </ul>
+
+        <h3 class="sub-title">그 밖의 인물</h3>
+        <ul class="others">
+          <li class="window other" style="--c:#c94a2a"><img src="images/chars/klein-face.webp" alt="클라인" width="240" height="240" loading="lazy"><h4>클라인<small>KLEIN</small></h4><p>풍림화산의 넉살 좋은 형님. 키리토를 「키리 공」이라 불러요.</p></li>
+          <li class="window other" style="--c:#8a6a3a"><img src="images/chars/agil-face.webp" alt="에길" width="240" height="240" loading="lazy"><h4>에길<small>AGIL</small></h4><p>굵직하고 느긋한 어른. 가게를 꾸리는 든든한 동료예요.</p></li>
+          <li class="window other" style="--c:#a8862a"><img src="images/chars/argo-face.webp" alt="아르고" width="240" height="240" loading="lazy"><h4>아르고<small>ARGO</small></h4><p>능청스러운 정보상. 키리토를 「키도령」이라 불러요.</p></li>
+          <li class="window other" style="--c:#7b4bc4"><img src="images/chars/yuuki-face.webp" alt="유우키" width="240" height="240" loading="lazy"><h4>유우키<small>YUUKI</small></h4><p>밝고 솔직한 아이. 자신이 여기 있을 수 있는 시간이 길지 않다고 말해요.</p></li>
+          <li class="window other" style="--c:#4a6fa8"><img src="images/chars/sachi-face.webp" alt="사치" width="240" height="240" loading="lazy"><h4>사치<small>SACHI</small></h4><p>조용하고 망설이는 말투의 소녀. 옛 기억이 흐릿해요.</p></li>
+          <li class="window other" style="--c:#b8601a"><img src="images/chars/kibaou-face.webp" alt="키바오우" width="240" height="240" loading="lazy"><h4>키바오우<small>KIBAOU</small></h4><p>경상도 사투리로 말하는 사내. 1층 보스 방의 기억이 있어요.</p></li>
+          <li class="window other" style="--c:#b3262d"><img src="images/chars/heathcliff-face.webp" alt="히스클리프" width="240" height="240" loading="lazy"><h4>히스클리프<small>HEATHCLIFF</small></h4><p>플레이어를 뛰어넘는 강함을 지닌 혈맹기사단의 단장이에요.</p></li>
+          <li class="window other" style="--c:#a8861a"><img src="images/chars/alberich-face.webp" alt="알베리히" width="240" height="240" loading="lazy"><h4>알베리히<small>ALBERICH</small></h4><p>풀 다이브 기술의 권위 있는 연구자로 알려진 인물이에요.</p></li>
+        </ul>
+      </section>
+
+      <section class="block wrap" id="how" aria-labelledby="how-title">
+        <h2 class="section-title" id="how-title">패치 방법</h2>
+        <p class="section-lead">Steam 설치 폴더를 끌어다 놓기만 하면 됩니다.</p>
+        <ol class="steps">
+          <li class="window step"><span class="step-num" aria-hidden="true"></span><h3>패처 받기</h3><p>다운로드 페이지에서 패처를 받아 압축을 풀어 주세요. (Windows 10 이상)</p></li>
+          <li class="window step"><span class="step-num" aria-hidden="true"></span><h3>폴더 끌어놓기</h3><p>게임을 끄고 패처를 실행한 뒤, Steam에 설치된 <b>게임 폴더</b>를 패처 창에 끌어다 놓아요.</p><div class="drop" aria-hidden="true">DRAG &amp; DROP</div></li>
+          <li class="window step"><span class="step-num" aria-hidden="true"></span><h3>한글 패치</h3><p>폴더를 놓으면 <b>한글패치</b>가 자동으로 적용됩니다. 끝나면 Steam에서 게임을 실행하세요.</p></li>
+        </ol>
+        <ul class="notes">
+          <li>게임 데이터는 들어 있지 않습니다. Steam판 정품 게임이 필요합니다.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>비영리 팬 번역 프로젝트이며, 원작의 저작권은 권리자에게 있습니다. 패치 사용으로 생기는 문제에 대해 책임지지 않습니다.</p>
+      <p>글꼴: 경기천년체 © GYEONGGI PROVINCE</p>
+    </div>
+  </footer>
+</body>
+</html>
