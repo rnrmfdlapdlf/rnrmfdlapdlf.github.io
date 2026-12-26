@@ -112,6 +112,7 @@
     .dn.x { background:var(--gray); box-shadow:0 0 0 1px var(--gray-deep); }
     .pic .pn { position:absolute; transform:translate(-50%, -50%); }
     .pn svg, .tg svg { display:block; width:20px; height:20px; }
+    .pn-c svg { width:24px; height:24px; }
     .pn-n { z-index:1; }
     .nl { position:absolute; left:0; top:0; width:max-content; max-width:170px; color:#fff; font:700 13px/1.25 var(--body); text-align:center; text-shadow:0 0 2px #04121a, 0 0 3px #04121a, 0 0 4px #04121a, 0 0 4px #04121a; pointer-events:none; }
     .dn .nl { color:var(--gold); }
@@ -121,6 +122,9 @@
     .np { display:block; width:26px; height:26px; flex:none; border:2px solid #fff; border-radius:50%; background:var(--sky-deep); color:#fff; font:700 14px/21px var(--body); text-align:center; }
     .pn-p { z-index:1; }
     .kp { display:block; width:24px; height:24px; flex:none; padding:3px; border:2px solid #4a2d00; border-radius:50%; background:#ffd56f; }
+    .qk { display:block; width:26px; height:26px; flex:none; align-self:flex-start; margin-top:2px; border-radius:4px; background:#c9342c; color:#fff; font:700 14px/26px var(--body); text-align:center; }
+    .qk-g { background:#1f7a3d; } .qk-n { background:#7a1f5c; } .qk-y { background:#ffd56f; color:#4a2d00; } .qk-z { background:var(--navy); }
+    .go.one a { text-decoration:underline; }
     .kp svg, .pn .kp svg, .tg .kp svg { width:100%; height:100%; }
     .tg .kp { width:20px; height:20px; padding:2px; }
     .tg .np { width:20px; height:20px; font-size:11px; line-height:16px; }
@@ -132,7 +136,7 @@
     .days .go, .go.one { flex-wrap:nowrap; }
     .days b { flex:none; min-width:4.2em; }
     .off-p .pn-p, .off-k .pn-k,
-    .off-m .dn, .off-b .pn-b, .off-d .pn-d, .off-n .pn-n, .off-n .nms { display:none; }
+    .off-m .dn, .off-b .pn-b, .off-c .pn-c, .off-d .pn-d, .off-n .pn-n, .off-n .nms { display:none; }
     .tgs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
     .tg { min-height:40px; gap:8px; }
     .tg[aria-pressed=true] { background:linear-gradient(#ffeab0, var(--gold)); box-shadow:0 0 0 1px var(--gold-deep), 0 2px 0 #b9821a; }
@@ -289,7 +293,7 @@ function floor(){
   const d=Math.max(46,Math.abs(t[1]-p[1])/2),z=s?1:dn?1:-1;
   ln+=`<g class="ln${last!=null&&(l.a==last||l.b==last)?' on':''}" data-a="${l.a}" data-b="${l.b}"><path d="M${p}C${p[0]} ${p[1]+z*d} ${t[0]} ${t[1]+(s?d:-z*d)} ${t}"/><circle cx="${p[0]}" cy="${p[1]}" r="5"/><circle cx="${t[0]}" cy="${t[1]}" r="5"/></g>`});
  if(alone.length)ln+=`<text class="note" x="${w/2}" y="${ya-4}">연결 정보가 없는 맵</text>`;
- $('view').innerHTML=`<h2>${fln(v)}</h2>`+svg(w,y-GY,c+ln)}
+ $('view').innerHTML=`<h2>${fln(v)}</h2>`+svg(w,y-GY,c+ln)+quests(D.q[v]||[])+pals(o=>M[o].g==v)}
 
 /* 아크 소피아: 마을 안 장소와 그 연결. 각 층은 "필드" 하나로 묶어 전이문 앞에 잇는다 */
 const DAY=['첫째 날','둘째 날','셋째 날','넷째 날'];
@@ -306,13 +310,13 @@ function town(){
 
 /* 상자 b, 문 d, 네임드 n: 끈 종류는 브라우저에 기억한다 */
 const IC={b:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9V7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2z" fill="#ffd56f" stroke="#4a2d00" stroke-width="1.6"/><path d="M3 9h14v8H3z" fill="#d98b1f" stroke="#4a2d00" stroke-width="1.6"/><path d="M8.5 8h3v4h-3z" fill="#fff" stroke="#4a2d00" stroke-width="1.2"/></svg>',
- d:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V7a6 6 0 0 1 12 0v11z" fill="#5fe08a" stroke="#063d1c" stroke-width="1.6"/><path d="M10 2v16" stroke="#063d1c" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.1" fill="#063d1c"/><circle cx="12.4" cy="11" r="1.1" fill="#063d1c"/></svg>',n:'<span class="nn" aria-hidden="true">N</span>',p:'<span class="np" aria-hidden="true">★</span>',k:'<span class="kp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7h14l-1.2 10H4.2z" fill="#4a2d00"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="#4a2d00" stroke-width="1.8"/></svg></span>',m:'<span class="dn" aria-hidden="true">1</span>'};
-const TG=[['m','이어지는 맵'],['b','보물상자'],['n','네임드·보스'],['d','문'],['p','주요 NPC'],['k','가게']],NK={NM:'네임드',HNM:'상위 네임드',SNM:'특수 네임드',BOSS:'보스'};
+ d:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V7a6 6 0 0 1 12 0v11z" fill="#5fe08a" stroke="#063d1c" stroke-width="1.6"/><path d="M10 2v16" stroke="#063d1c" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.1" fill="#063d1c"/><circle cx="12.4" cy="11" r="1.1" fill="#063d1c"/></svg>',c:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1f7a3d" stroke="#fff" stroke-width="1.6"/><path d="M5.5 14.5C5 8 9 5 15 5c.3 6-3 9.7-8 8.7M5.5 14.5l5-5" fill="#c9f5a8" stroke="#0c3d1c" stroke-width="1.1" stroke-linejoin="round"/></svg>',n:'<span class="nn" aria-hidden="true">N</span>',p:'<span class="np" aria-hidden="true">★</span>',k:'<span class="kp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7h14l-1.2 10H4.2z" fill="#4a2d00"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="#4a2d00" stroke-width="1.8"/></svg></span>',m:'<span class="dn" aria-hidden="true">1</span>'};
+const TG=[['m','이어지는 맵'],['b','보물상자'],['c','채취 자리'],['n','네임드·보스'],['d','문'],['p','주요 NPC'],['k','가게']],NK={NM:'네임드',HNM:'상위 네임드',SNM:'특수 네임드',BOSS:'보스'};
 let off={};try{off=JSON.parse(localStorage.getItem('sao-hf-pins'))||{}}catch{}
 const at=q=>`left:${q[0]*100}%;top:${q[1]*100}%`;
 function spots(m,links){
  let i=0;const ns=(m.n2||[]).map(q=>({q,c:q[0]==null?'·':++i}));
- return{pins:(m.np||[]).map(q=>`<span class="pn pn-${q[5]}" style="${at(q)}" title="${esc(q[2])}">${IC[q[5]]}<span class="nl">${esc(q[2])}</span></span>`).join('')+(m.d||[]).map(q=>`<span class="pn pn-d" style="${at(q)}" title="문">${IC.d}</span>`).join('')+(m.b||[]).map(q=>`<span class="pn pn-b" style="${at(q)}" title="보물상자">${IC.b}</span>`).join('')+
+ return{pins:(m.np||[]).map(q=>`<span class="pn pn-${q[5]}" style="${at(q)}" title="${esc(q[2])}">${IC[q[5]]}<span class="nl">${esc(q[2])}</span></span>`).join('')+(m.d||[]).map(q=>`<span class="pn pn-d" style="${at(q)}" title="문">${IC.d}</span>`).join('')+(m.b||[]).map(q=>`<span class="pn pn-b" style="${at(q)}" title="보물상자">${IC.b}</span>`).join('')+(m.c||[]).map(q=>`<span class="pn pn-c" style="${at(q)}" title="채취: ${esc(q[2])}">${IC.c}</span>`).join('')+
   ns.filter(x=>x.q[0]!=null).map(({q,c})=>`<span class="pn pn-n" style="${at(q)}" title="${esc(q[2])}"><span class="nn">${c}</span><span class="nl">${esc(q[2])}</span></span>`).join(''),
   bar:TG.map(([k,t])=>{const c=k=='m'?links:k=='p'||k=='k'?(m.np||[]).filter(q=>q[5]==k).length:m[k=='n'?'n2':k]?.length;return c?`<button class="b tg" data-tg="${k}" aria-pressed="${!off[k]}">${IC[k]}${t} ${c}</button>`:''}).join(''),
   rows:ns.map(({q,c})=>`<li><div class="go nm"><span class="nn">${c}</span><span>${esc(q[2])}<br><small>${NK[q[4]]} · ${esc(q[3])}${q[0]==null?' · 지도 밖':''}</small></span></div></li>`).join('')}}
@@ -321,7 +325,7 @@ function labels(){
  const f=document.querySelector('.pic');if(!f)return;const F=f.getBoundingClientRect(),R=e=>e.getBoundingClientRect(),hit=(r,b)=>r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom,nn=[];
  /* 같은 자리의 네임드는 옆으로 벌린다 */
  if(!off.n)for(const p of f.querySelectorAll('.pn-n')){const e=p.firstChild;let r;for(const d of[1,-1]){let x=0,b;p.style.marginLeft='';r=R(e);while(Math.abs(x)<400&&(b=nn.find(b=>hit(r,b)))){x+=d>0?b.right-r.left+1:b.left-r.right-1;p.style.marginLeft=x+'px';r=R(e)}if(r.right<=F.right)break}nn.push(r)}
- const pin=[...f.querySelectorAll('.dn,.np,.kp')].map(R).filter(r=>r.width).concat(nn),obj=[...f.querySelectorAll('.pn-b,.pn-d')].map(R).filter(r=>r.width),txt=[];
+ const pin=[...f.querySelectorAll('.dn,.np,.kp')].map(R).filter(r=>r.width).concat(nn),obj=[...f.querySelectorAll('.pn-b,.pn-d,.pn-c')].map(R).filter(r=>r.width),txt=[];
  const put=(e,soft)=>{e.className='nl';e.style.transform='';const p=R(e.closest('.dn')||e.parentNode.firstChild),b=R(e),w=b.width,h=b.height;if(!w)return;
   const cx=(p.left+p.right)/2,cy=(p.top+p.bottom)/2,X=Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx)),dy=(p.height+h)/2+2,dx=(p.width+w)/2+3;
   const C=[[X,cy+dy],[X,cy-dy],[cx+dx,cy],[cx-dx,cy]];for(const y of[dy,-dy])for(const x of[w/2,-w/2])C.push([Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx+x)),cy+y]);for(const y of[dy+h,-dy-h])C.push([X,cy+y]);
@@ -344,7 +348,14 @@ function info(m){
  (sp.rows?`<div class="nms"><h3>네임드·보스</h3><ul class="gos">${sp.rows}</ul></div>`:'')+
  (m.np?.length?`<h3>가게와 주요 NPC</h3><ul class="gos">${npc(m)}</ul>`:'')+
  (m.g=='S'?mates(m):'')+
+ (/^F/.test(m.g)?quests((D.q[m.g]||[]).filter(q=>q[5].includes(m.id)),m)+pals(o=>o==m.id,m):'')+
  `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>')}
+/* 퀘스트와 친구 목록. m이 있으면 그 맵 하나의 것이라 맵 이름을 뺀다 */
+const QK={k:['토','토벌'],g:['수','수집'],n:['N','네임드 토벌']},go=i=>`<a href="${link(M[i])}">${esc(M[i].n)}</a>`;
+const quests=(qs,m)=>qs.length?`<h3>${m?'관련 퀘스트':'퀘스트'} ${qs.length}개</h3><ul class="gos">${qs.map(([n,k,t,w,p,ms])=>`<li><div class="go nm one"><span class="qk qk-${k}" title="${QK[k][1]}">${QK[k][0]}</span><span>${esc(n)}<br><b>${esc(t)}</b>${m?'':`<br><small>${[w&&esc(w),ms.map(go).join(', ')].filter(Boolean).join('<br>')}</small>`}${p?`<br><small>먼저 끝낼 퀘스트: ${esc(p)}</small>`:''}</span></div></li>`).join('')}</ul>`:'';
+const when=(a,b)=>!b?a+'층부터 계속':a==b?a+'층 공략 중':a+'~'+b+'층 공략 중';
+const pals=(f,m)=>{const r=D.f.flatMap(([p,L])=>L.filter(l=>f(l[0])).map(l=>[p,...l])).sort((a,b)=>a[2]-b[2]||(a[3]||999)-(b[3]||999));
+ return r.length?`<h3>${m?'동료 리스트':'이 층에 오는 친구'}</h3><p class="lead">도움을 청하는 친구가 머무는 때입니다. 하던 일을 마치지 못하면 더 늦게까지 남습니다.</p><ul class="gos">${r.map(([p,i,a,b,z])=>`<li><div class="go nm one"><span class="qk qk-${z?'z':'y'}">${z?'밤':'낮'}</span><span>${p.map(esc).join(', ')}<br><b>${when(a,b)}</b> <small>${z?'15시~다음 날 4시':'4~17시'}</small>${m?'':`<br><small>${go(i)}</small>`}</span></div></li>`).join('')}</ul>`:''};
 /* 가게와 NPC 목록. 전체 화면에서는 장소로 가는 링크가 된다 */
 const npc=(m,to)=>m.np.map(q=>{const t=to?'a':'div';return `<li><${t} class="go one${to?'':' nm'}"${to?` href="${link(m)}"`:''}>${IC[q[5]]}<span>${esc(q[2])}${q[2]==q[3]?'':` <small>${esc(q[3])}</small>`}<br><small>${to?esc(m.n)+' · ':''}${esc(q[4])}</small></span></${t}></li>`}).join('');
 const mates=m=>{const r=DAY.map((d,i)=>[d,M.S.dy.filter(x=>x[1][i]==m.id).map(x=>x[0])]);return r.some(x=>x[1].length)?`<h3>이곳에 오는 동료</h3><p class="lead">나흘마다 되풀이합니다. 이벤트나 파티 중에는 달라질 수 있습니다.</p><ul class="gos days">${r.map(([d,n])=>`<li><div class="go nm"><b>${d}</b><span>${n.join(', ')||'없음'}</span></div></li>`).join('')}</ul>`:''};
