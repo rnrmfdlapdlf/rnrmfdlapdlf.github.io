@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>맵 공략 - 소드 아트 온라인 Re: 할로우 프래그먼트 한글패치</title>
-  <meta name="description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment」 맵 공략. 아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구를 한국어로 볼 수 있습니다.">
+  <meta name="description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment」 맵 공략. 아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구, 보물상자·네임드·문의 위치를 한국어로 볼 수 있습니다.">
   <link rel="canonical" href="https://rnrmfdlapdlf.github.io/sao-hf-kr/maps/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rnrmfdlapdlf의 프로젝트">
   <meta property="og:title" content="소드 아트 온라인 Re: 할로우 프래그먼트 맵 공략">
-  <meta property="og:description" content="아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구">
+  <meta property="og:description" content="아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구, 보물상자·네임드·문의 위치">
   <meta property="og:url" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/maps/">
   <meta property="og:image" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -110,6 +110,22 @@
     .dn { width:26px; height:26px; flex:none; border:2px solid #fff; border-radius:50%; background:var(--gold); box-shadow:0 0 0 1px var(--gold-deep); color:#5a3d00; font:700 13px/22px var(--body); text-align:center; }
     .pic .dn { position:absolute; transform:translate(-50%, -50%); }
     .dn.x { background:var(--gray); box-shadow:0 0 0 1px var(--gray-deep); }
+    .pic .pn { position:absolute; transform:translate(-50%, -50%); }
+    .pn svg, .tg svg { display:block; width:20px; height:20px; }
+    .pn-n { z-index:1; }
+    .nl { position:absolute; left:0; top:0; width:max-content; max-width:170px; color:#fff; font:700 13px/1.25 var(--body); text-align:center; text-shadow:0 0 2px #04121a, 0 0 3px #04121a, 0 0 4px #04121a, 0 0 4px #04121a; pointer-events:none; }
+    .dn .nl { color:var(--gold); }
+    .nl.no { display:none; }
+    .nn { display:block; width:24px; height:24px; flex:none; border:2px solid #fff; border-radius:4px; background:#c9342c; color:#fff; font:700 13px/20px var(--body); text-align:center; }
+    .pic .dn { z-index:2; }
+    .off-m .dn, .off-b .pn-b, .off-d .pn-d, .off-n .pn-n, .off-n .nms { display:none; }
+    .tgs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .tg { min-height:40px; gap:8px; }
+    .tg[aria-pressed=true] { background:linear-gradient(#ffeab0, var(--gold)); box-shadow:0 0 0 1px var(--gold-deep), 0 2px 0 #b9821a; }
+    .tg[aria-pressed=false] svg, .tg[aria-pressed=false] .nn, .tg[aria-pressed=false] .dn { opacity:.45; }
+    .tg .dn { width:20px; height:20px; line-height:16px; font-size:11px; }
+    .tg .nn { width:20px; height:20px; line-height:16px; font-size:11px; }
+    .go.nm:hover { border-color:var(--gray-deep); background:#fff; }
     .gos { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
     .go { display:flex; flex-wrap:wrap; gap:8px; align-items:center; height:100%; padding:10px 14px; border:1px solid var(--gray-deep); border-radius:6px; background:#fff; line-height:1.4; }
     .go:hover { border-color:var(--sky); background:var(--sky-pale); }
@@ -148,6 +164,9 @@
       #side.open #nav { display:block; }
       .sheet { padding:8px; }
       .pic { padding:20px; }
+      .pn svg { width:13px; height:13px; }
+      .pn .nn { width:20px; height:20px; border-width:1px; font-size:12px; line-height:18px; }
+      .nl { max-width:120px; font-size:11.5px; }
       #v { aspect-ratio:1; }
     }
     @media (max-width:640px) { .btn-b { font-size:1.05rem; } .logo-mini span { font-size:1.05rem; } }
@@ -250,15 +269,45 @@ function town(){
  const F=[.5,0],h=`<a href="#${FL[0]}" class="card town">${box(F,'필드',1)}</a>`+S.in.map((n,i)=>`<g class="card spot">${box(at[i],n)}</g>`).join('')+line(F,at[0])+S.ln.map(([i,j])=>line(at[i],at[j])).join('');
  $('view').innerHTML='<h2>아크 소피아</h2>'+svg(w,xy([0,4])[1]+CH,h)}
 
+/* 상자 b, 문 d, 네임드 n: 끈 종류는 브라우저에 기억한다 */
+const IC={b:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9V7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2z" fill="#ffd56f" stroke="#4a2d00" stroke-width="1.6"/><path d="M3 9h14v8H3z" fill="#d98b1f" stroke="#4a2d00" stroke-width="1.6"/><path d="M8.5 8h3v4h-3z" fill="#fff" stroke="#4a2d00" stroke-width="1.2"/></svg>',
+ d:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V7a6 6 0 0 1 12 0v11z" fill="#5fe08a" stroke="#063d1c" stroke-width="1.6"/><path d="M10 2v16" stroke="#063d1c" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.1" fill="#063d1c"/><circle cx="12.4" cy="11" r="1.1" fill="#063d1c"/></svg>',n:'<span class="nn" aria-hidden="true">N</span>',m:'<span class="dn" aria-hidden="true">1</span>'};
+const TG=[['m','이어지는 맵'],['b','보물상자'],['n','네임드·보스'],['d','문']],NK={NM:'네임드',HNM:'상위 네임드',SNM:'특수 네임드',BOSS:'보스'};
+let off={};try{off=JSON.parse(localStorage.getItem('sao-hf-pins'))||{}}catch{}
+const at=q=>`left:${q[0]*100}%;top:${q[1]*100}%`;
+function spots(m,links){
+ let i=0;const ns=(m.n2||[]).map(q=>({q,c:q[0]==null?'·':++i}));
+ return{pins:(m.d||[]).map(q=>`<span class="pn pn-d" style="${at(q)}" title="문">${IC.d}</span>`).join('')+(m.b||[]).map(q=>`<span class="pn pn-b" style="${at(q)}" title="보물상자">${IC.b}</span>`).join('')+
+  ns.filter(x=>x.q[0]!=null).map(({q,c})=>`<span class="pn pn-n" style="${at(q)}" title="${esc(q[2])}"><span class="nn">${c}</span><span class="nl">${esc(q[2])}</span></span>`).join(''),
+  bar:TG.map(([k,t])=>{const c=k=='m'?links:(k=='n'?m.n2:m[k])?.length;return c?`<button class="b tg" data-tg="${k}" aria-pressed="${!off[k]}">${IC[k]}${t} ${c}</button>`:''}).join(''),
+  rows:ns.map(({q,c})=>`<li><div class="go nm"><span class="nn">${c}</span><span>${esc(q[2])}<br><small>${NK[q[4]]} · ${esc(q[3])}${q[0]==null?' · 지도 밖':''}</small></span></div></li>`).join('')}}
+/* 이름을 아래, 위, 오른쪽, 왼쪽 순서로 겹치지 않는 곳에 놓는다. 맵 이름이 먼저이고, 자리가 없으면 숨긴다(아래 목록에 있다) */
+function labels(){
+ const f=document.querySelector('.pic');if(!f)return;const F=f.getBoundingClientRect(),R=e=>e.getBoundingClientRect(),hit=(r,b)=>r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom,nn=[];
+ /* 같은 자리의 네임드는 옆으로 벌린다 */
+ if(!off.n)for(const p of f.querySelectorAll('.pn-n')){const e=p.firstChild;let r;for(const d of[1,-1]){let x=0,b;p.style.marginLeft='';r=R(e);while(Math.abs(x)<400&&(b=nn.find(b=>hit(r,b)))){x+=d>0?b.right-r.left+1:b.left-r.right-1;p.style.marginLeft=x+'px';r=R(e)}if(r.right<=F.right)break}nn.push(r)}
+ const pin=[...f.querySelectorAll('.dn')].map(R).filter(r=>r.width).concat(nn),obj=[...f.querySelectorAll('.pn-b,.pn-d')].map(R).filter(r=>r.width),txt=[];
+ const put=(e,soft)=>{e.className='nl';e.style.transform='';const p=R(e.closest('.dn')||e.parentNode.firstChild),b=R(e),w=b.width,h=b.height;if(!w)return;
+  const cx=(p.left+p.right)/2,cy=(p.top+p.bottom)/2,X=Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx)),dy=(p.height+h)/2+2,dx=(p.width+w)/2+3;
+  const C=[[X,cy+dy],[X,cy-dy],[cx+dx,cy],[cx-dx,cy]];for(const y of[dy,-dy])for(const x of[w/2,-w/2])C.push([Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx+x)),cy+y]);for(const y of[dy+h,-dy-h])C.push([X,cy+y]);
+  for(const block of soft?[pin.concat(txt,obj),pin.concat(txt)]:[pin.concat(txt,obj)])for(const[x,y]of C){const r={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
+   if(r.left>=F.left+2&&r.right<=F.right-2&&r.top>=F.top+2&&r.bottom<=F.bottom-2&&!block.some(b=>hit(r,b))){e.style.transform=`translate(${x-(b.left+b.right)/2}px,${y-(b.top+b.bottom)/2}px)`;txt.push(r);return}}
+  e.className='nl no'};
+ f.querySelectorAll('.dn .nl').forEach(e=>put(e,1));f.querySelectorAll('.pn-n .nl').forEach(e=>put(e,0))}
+
 /* 맵 하나 */
 function single(){
- const m=M[sel],g=new Map(),nums=[];let pins='',rows='';
+ const m=M[sel],g=new Map(),nums=[],at2=[];let pins='',rows='';
  for(const[o,pt]of adj[sel]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
- for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1;pins+=`<span class="dn" style="left:${cl(q[0])*100}%;top:${cl(q[1])*100}%">${i+1}</span>`}if(!ns.includes(i+1))ns.push(i+1)}
+ for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1}(at2[i]??=[]).push(M[o].n);if(!ns.includes(i+1))ns.push(i+1)}
   const t=M[o];rows+=`<li><a class="go" href="${link(t)}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
+ const sp=spots(m,nums.length?g.size:0);nums.forEach((k,i)=>{const q=k.split(','),t=[...new Set(at2[i])].join(' / ');pins+=`<span class="dn" style="left:${cl(q[0])*100}%;top:${cl(q[1])*100}%" title="${esc(t)}">${i+1}<span class="nl">${esc(t)}</span></span>`});
  $('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2><p class="lead">${esc(m.e)} · ${esc(m.a)}</p>`+
- `<div class="window pic">${m.img?`<div><img src="${m.img}" alt="${esc(m.n)} 지도" width="${m.w}" height="${m.h}">${pins}</div>`:'<p>지도 그림이 없는 맵입니다.</p>'}</div>`+
- `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>')}
+ (sp.bar?`<div class="tgs" role="group" aria-label="지도에 표시할 것">${sp.bar}</div>`:'')+
+ `<div class="window pic${TG.map(([k])=>off[k]?' off-'+k:'').join('')}" id="pic">${m.img?`<div><img src="${m.img}" alt="${esc(m.n)} 지도" width="${m.w}" height="${m.h}">${sp.pins}${pins}</div>`:'<p>지도 그림이 없는 맵입니다.</p>'}</div>`+
+ (sp.rows?`<div class="nms"><h3>네임드·보스</h3><ul class="gos">${sp.rows}</ul></div>`:'')+
+ `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>');
+ $('view').classList.toggle('off-n',!!off.n);labels();document.querySelector('.pic img')?.addEventListener('load',labels)}
 
 let marks=[];
 /* 할로우 월드맵: 끌기, 휠, 두 손가락 확대 */
@@ -298,12 +347,14 @@ function route(){
 const hi=(id,on)=>{document.querySelectorAll('#view [data-m]').forEach(e=>e.classList.toggle('hov',on&&e.dataset.m==id));document.querySelectorAll('#view .ln').forEach(e=>e.classList.toggle('hov',on&&(e.dataset.a==id||e.dataset.b==id)))};
 for(const t of['mouseover','mouseout'])document.addEventListener(t,e=>{const x=e.target.closest?.('[data-h],.card');if(x)hi(x.dataset.h||x.dataset.m,t=='mouseover')});
 $('nav').onclick=e=>{const b=e.target.closest('[data-gr]');if(b){open=open==b.dataset.gr?null:b.dataset.gr;menu()}};
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const k=b.dataset.tg;off[k]=!off[k];b.setAttribute('aria-pressed',!off[k]);$('pic').classList.toggle('off-'+k,off[k]);if(k=='n')$('view').classList.toggle('off-n',off.n);
+ try{localStorage.setItem('sao-hf-pins',JSON.stringify(off))}catch{}labels()});
 $('here').onclick=()=>$('side').classList.toggle('open');
 $('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),r=$('res');if(!q){r.style.display='none';return}
  const h=A.filter(m=>(m.n+' '+m.e+' '+m.a+' '+(m.in||'')+' '+m.id).toLowerCase().includes(q)).slice(0,60);
  r.innerHTML=h.map(m=>`<a href="${link(m)}">${esc(m.n)}<br><small>${esc(m.a)} · ${esc(m.e)}</small></a>`).join('')||'<p>찾는 맵이 없습니다.</p>';r.style.display='block'};
 document.addEventListener('click',e=>{if(!e.target.closest('.sw')||e.target.closest('#res a'))$('res').style.display='none'});
-let rw=innerWidth;addEventListener('resize',()=>{if(box)fit();else if(rw!=innerWidth&&sel==null)draw();rw=innerWidth});
+let rw=innerWidth;addEventListener('resize',()=>{if(box)fit();else if(rw!=innerWidth)sel==null?draw():labels();rw=innerWidth});
 addEventListener('hashchange',route);route();
   </script>
 </body>
