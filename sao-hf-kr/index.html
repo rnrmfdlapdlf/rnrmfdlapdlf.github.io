@@ -12,9 +12,9 @@
   <meta property="og:title" content="소드 아트 온라인 Re: 할로우 프래그먼트 한글패치">
   <meta property="og:description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment」 한글패치. 게임 폴더를 끌어다 놓으면 패치가 적용됩니다.">
   <meta property="og:url" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/">
-  <meta property="og:image" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/assets/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rnrmfdlapdlf/sao-hf-kr/main/samples/sample1.jpg">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1440">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c97e2'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23ffd56f' stroke-width='2'/%3E%3Cpath d='M10 21L22 11M18 10h4v4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/fonts/gyeonggi-title.css">
@@ -63,9 +63,16 @@
     .pad-btn img { width:34px; height:34px; filter:drop-shadow(0 2px 2px #0004); }
     .pad-btn:hover { transform:translateY(-2px); }
 
-    .art { margin:0; padding:10px; }
-    .art img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-    .art figcaption { margin:8px 0 0; font:1rem/1.4 var(--title); letter-spacing:4px; text-align:center; color:var(--sky-deep); }
+    /* 샘플 슬라이드 */
+    .album { padding:10px; }
+    .album::before { display:none; }
+    .album-images { position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--navy); }
+    .slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .9s ease-in-out; }
+    .slide.is-active { opacity:1; }
+    .dots { display:flex; justify-content:center; gap:4px; margin-top:14px; }
+    .dot { width:36px; height:32px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; }
+    .dot::before { content:""; width:14px; height:14px; background:#fff; border:2px solid var(--sky-deep); transform:rotate(45deg); transition:background .2s; }
+    .dot.is-active::before { background:var(--gold); border-color:var(--gold-deep); }
 
     /* 본문: 하늘색 바탕에 흰 마름모 */
     .base { position:relative; padding-bottom:20px;
@@ -128,6 +135,26 @@
     .other h4 small { display:block; font:.7rem/1.2 var(--body); letter-spacing:2px; color:var(--c); font-weight:700; }
     .other p { grid-column:1 / -1; margin:0; font-size:.88rem; line-height:1.7; color:#555a63; word-break:keep-all; }
 
+    /* 스크린샷 */
+    .shots { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px 22px; margin:0; padding:0; list-style:none; }
+    .shot { height:100%; margin:0; padding:8px 8px 14px; transition:transform .15s; }
+    .shot::before { display:none; }
+    .shot:hover { transform:translateY(-3px); }
+    .shot button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+    .shot img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+    .shot figcaption { padding:12px 10px 0; text-align:center; word-break:keep-all; }
+    .shot b { display:block; font:1.2rem/1.3 var(--title); font-weight:normal; color:var(--sky-deep); }
+
+    /* 크게 보기 */
+    dialog.viewer { width:min(1200px, calc(100% - 24px), calc((100dvh - 110px) * 16 / 9)); max-width:none; max-height:none; padding:12px 12px 10px; overflow:visible; }
+    dialog.viewer:not([open]) { display:none; }
+    dialog.viewer[open] { position:fixed; }
+    dialog.viewer::before { display:none; }
+    dialog.viewer::backdrop { background:#0b2350d9; }
+    #viewer-image { display:block; width:100%; height:auto; }
+    .viewer-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 4px 0 6px; font:1.15rem/1.3 var(--title); color:var(--sky-deep); }
+    .viewer-bar .btn-b { padding:0; border:0; background:none; cursor:pointer; }
+
     /* 패치 방법 */
     .steps { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:44px 22px; margin:0; padding:0; list-style:none; counter-reset:step; }
     .step { padding:44px 22px 24px; text-align:center; counter-increment:step; }
@@ -148,15 +175,15 @@
 
     @media (max-width:980px) {
       .hero-inner { grid-template-columns:1fr; gap:36px; padding:34px 0 56px; }
-      .art { max-width:640px; }
-      .features { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .album-wrap { max-width:640px; }
+      .features, .shots { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .chars { grid-template-columns:1fr; }
       .others { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .steps { grid-template-columns:1fr; gap:54px; max-width:560px; }
     }
     @media (max-width:640px) {
       .wrap { width:calc(100% - 32px); }
-      .features, .others { grid-template-columns:1fr; }
+      .features, .others, .shots { grid-template-columns:1fr; }
       .intro { padding:18px 20px; }
       .actions { gap:10px; }
       .pad-btn { padding:0 10px; font-size:1.1rem; }
@@ -193,10 +220,17 @@
             <a class="pad-btn" href="https://github.com/rnrmfdlapdlf/sao-hf-kr/releases" target="_blank" rel="noopener noreferrer" aria-label="다운로드 페이지 (새 탭)"><img src="assets/btn-a.png" alt="" width="96" height="96">다운로드</a>
           </div>
         </div>
-        <figure class="art window">
-          <img src="assets/art-aincrad.jpg" alt="구름바다 위에 떠 있는 부유성 아인크라드" width="1000" height="562" fetchpriority="high">
-          <figcaption>AINCRAD</figcaption>
-        </figure>
+        <div class="album-wrap">
+          <div class="album window" role="group" aria-roledescription="슬라이드쇼" aria-label="한글패치 샘플 화면" tabindex="0">
+            <div class="album-images">
+              <img class="slide is-active" src="https://raw.githubusercontent.com/rnrmfdlapdlf/sao-hf-kr/main/samples/sample1.jpg" alt="한글패치 버전이 표시된 타이틀 화면: 아무 버튼이나 누르세요" width="1280" height="720" fetchpriority="high">
+              <img class="slide" src="https://raw.githubusercontent.com/rnrmfdlapdlf/sao-hf-kr/main/samples/sample2.jpg" alt="보스 공략 회의를 시작하는 아스나" width="1280" height="720" loading="lazy" aria-hidden="true">
+              <img class="slide" src="https://raw.githubusercontent.com/rnrmfdlapdlf/sao-hf-kr/main/samples/sample3.jpg" alt="동료들과 보스 개스틀리 게이즈에 맞서는 전투 화면" width="1280" height="720" loading="lazy" aria-hidden="true">
+              <img class="slide" src="https://raw.githubusercontent.com/rnrmfdlapdlf/sao-hf-kr/main/samples/sample4.jpg" alt="키리토에게 말을 거는 아스나" width="1280" height="720" loading="lazy" aria-hidden="true">
+            </div>
+          </div>
+          <div class="dots" aria-label="샘플 선택"><button class="dot is-active" type="button" aria-label="샘플 1 보기" aria-pressed="true"></button><button class="dot" type="button" aria-label="샘플 2 보기" aria-pressed="false"></button><button class="dot" type="button" aria-label="샘플 3 보기" aria-pressed="false"></button><button class="dot" type="button" aria-label="샘플 4 보기" aria-pressed="false"></button></div>
+        </div>
       </div>
     </section>
 
@@ -216,6 +250,22 @@
           <li><div class="window feature"><p class="bar">시스템</p><h3>메뉴·안내</h3><p>상태창, 상점, 저장 안내, 시스템 로그와 도움말</p></div></li>
           <li><div class="window feature"><p class="bar">지도</p><h3>지역·층 이름</h3><p>아인크라드 각 층과 할로우 에리어의 지역 이름, 이동 안내</p></div></li>
           <li><div class="window feature"><p class="bar">추가</p><h3>동영상 자막·DLC</h3><p>동영상 자막과 추가 콘텐츠(DLC) 안내</p></div></li>
+        </ul>
+      </section>
+
+      <section class="block wrap" aria-labelledby="shots-title">
+        <h2 class="section-title" id="shots-title">스크린샷</h2>
+        <p class="section-lead">사진을 누르면 크게 볼 수 있습니다.</p>
+        <ul class="shots">
+          <li><figure class="window shot"><button type="button" data-full="images/movie.jpg"><img src="images/movie.jpg" alt="동영상 컷신: 검을 맞댄 필리아의 자막 “넌 누구야?”" width="1280" height="720" loading="lazy"></button><figcaption><b>동영상</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/talk.jpg"><img src="images/talk.jpg" alt="아스나와 유이의 대화: 이번엔 아빠가 나빠요!" width="1280" height="720" loading="lazy"></button><figcaption><b>대화</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/cheat.jpg"><img src="images/cheat.jpg" alt="치트 설정 화면: HP·SP·버스트 회복 배율" width="1280" height="720" loading="lazy"></button><figcaption><b>치트 옵션</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/quest.jpg"><img src="images/quest.jpg" alt="퀘스트 “독거미가 왔다”의 내용과 목표, 보수" width="1280" height="720" loading="lazy"></button><figcaption><b>퀘스트</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/smith.jpg"><img src="images/smith.jpg" alt="리즈벳 대장간의 상점 메뉴: 품질 강화, 무기 제작, 강화 복원" width="1280" height="720" loading="lazy"></button><figcaption><b>리즈벳 대장간</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/tutorial.jpg"><img src="images/tutorial.jpg" alt="스위치 기능을 설명하는 전투 튜토리얼" width="1280" height="720" loading="lazy"></button><figcaption><b>튜토리얼</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/map.jpg"><img src="images/map.jpg" alt="할로우 에리어 전체가 보이는 할로우 미션 맵" width="1280" height="720" loading="lazy"></button><figcaption><b>할로우 미션 맵</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/raid.jpg"><img src="images/raid.jpg" alt="76층 공략 정보 화면: 보스 공략 정보와 공략조 전력" width="1280" height="720" loading="lazy"></button><figcaption><b>공략 정보</b></figcaption></figure></li>
+          <li><figure class="window shot"><button type="button" data-full="images/boss.jpg"><img src="images/boss.jpg" alt="보스 개스틀리 게이즈가 등장하는 장면" width="1280" height="720" loading="lazy"></button><figcaption><b>보스 등장</b></figcaption></figure></li>
         </ul>
       </section>
 
@@ -262,11 +312,56 @@
     </div>
   </main>
 
+  <dialog class="viewer window" id="viewer" aria-label="스크린샷 크게 보기">
+    <img id="viewer-image" src="" alt="">
+    <div class="viewer-bar"><span id="viewer-caption"></span><button class="btn-b" type="button" id="viewer-close"><img src="assets/btn-b.png" alt="" width="96" height="96">닫기</button></div>
+  </dialog>
+
   <footer>
     <div class="wrap">
       <p>비영리 팬 번역 프로젝트이며, 원작의 저작권은 권리자에게 있습니다. 패치 사용으로 생기는 문제에 대해 책임지지 않습니다.</p>
       <p>글꼴: 경기천년체 © GYEONGGI PROVINCE</p>
     </div>
   </footer>
+  <script>
+    'use strict';
+    // 샘플 사진 슬라이드쇼 (5초마다 전환, 마우스를 올리거나 포커스 중에는 멈춤)
+    (() => {
+      const album = document.querySelector('.album');
+      const slides = Array.from(album.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.dot'));
+      let current = 0;
+      let paused = false;
+      const show = index => {
+        current = index;
+        slides.forEach((s, i) => { s.classList.toggle('is-active', i === index); s.setAttribute('aria-hidden', String(i !== index)); });
+        dots.forEach((d, i) => { d.classList.toggle('is-active', i === index); d.setAttribute('aria-pressed', String(i === index)); });
+      };
+      dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+      ['mouseenter', 'focusin'].forEach(e => album.addEventListener(e, () => { paused = true; }));
+      ['mouseleave', 'focusout'].forEach(e => album.addEventListener(e, () => { paused = false; }));
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setInterval(() => { if (!paused && !document.hidden) show((current + 1) % slides.length); }, 5000);
+      }
+    })();
+
+    // 스크린샷 크게 보기
+    (() => {
+      const viewer = document.getElementById('viewer');
+      const image = document.getElementById('viewer-image');
+      const caption = document.getElementById('viewer-caption');
+      document.querySelectorAll('.shot button').forEach(button => {
+        button.addEventListener('click', () => {
+          const figure = button.closest('figure');
+          image.src = button.dataset.full;
+          image.alt = button.querySelector('img').alt;
+          caption.textContent = figure.querySelector('figcaption b').textContent;
+          if (viewer.showModal) viewer.showModal(); else window.open(button.dataset.full, '_blank');
+        });
+      });
+      document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+    })();
+  </script>
 </body>
 </html>
