@@ -145,6 +145,18 @@
     .hl { fill:none; stroke:#fff; stroke-width:1.6; opacity:.5; pointer-events:none; }
     .hl.on { stroke:var(--gold); stroke-width:3; opacity:1; }
 
+    /* 월드맵 팝업 */
+    #pop { width:min(960px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 40px); padding:0; border:2px solid #fff; border-radius:8px; background:var(--sky-pale); color:var(--ink); box-shadow:0 0 0 1px var(--gray-deep), 0 16px 40px #04121a99; overflow:hidden; }
+    #pop::backdrop { background:#04121ab3; }
+    #popb { max-height:calc(100dvh - 44px); padding:0 20px 20px; overflow:auto; overscroll-behavior:contain; }
+    .poph { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 -20px 14px; padding:10px 20px; background:repeating-linear-gradient(#fff 0 3px, #eef0f1 3px 5px); border-bottom:2px solid var(--gray-deep); }
+    .poph h2 { margin:0; font:1.4rem/1.3 var(--title); font-weight:normal; color:var(--navy); outline:0; }
+    .poph button { border:0; background:none; }
+    #popb h3 { margin:20px 0 10px; font:1.2rem/1.3 var(--title); font-weight:normal; color:var(--navy); }
+    #popb .lead { margin-top:0; }
+    #popb .pic img { max-height:56dvh; }
+    body:has(#pop[open]) { overflow:hidden; }
+
     footer { padding:22px 0 24px; background:var(--paper); border-top:3px solid var(--sky); }
     footer p { margin:0; font-size:.88rem; color:var(--mute); }
     footer p + p { margin-top:4px; }
@@ -164,6 +176,9 @@
       #side.open #nav { display:block; }
       .sheet { padding:8px; }
       .pic { padding:20px; }
+      #popb { padding:0 12px 14px; }
+      .poph { margin:0 -12px 12px; padding:8px 12px; }
+      .poph h2 { font-size:1.15rem; }
       .pn svg { width:13px; height:13px; }
       .pn .nn { width:20px; height:20px; border-width:1px; font-size:12px; line-height:18px; }
       .nl { max-width:120px; font-size:11.5px; }
@@ -202,6 +217,7 @@
       <p>글꼴: 경기천년체 © GYEONGGI PROVINCE</p>
     </div>
   </footer>
+  <dialog id="pop" aria-labelledby="popt"><div id="popb"></div></dialog>
   <script src="data.js"></script>
   <script>
 const M=D.maps,L=D.links,$=i=>document.getElementById(i),adj={};
@@ -295,23 +311,32 @@ function labels(){
   e.className='nl no'};
  f.querySelectorAll('.dn .nl').forEach(e=>put(e,1));f.querySelectorAll('.pn-n .nl').forEach(e=>put(e,0))}
 
-/* 맵 하나 */
-function single(){
- const m=M[sel],g=new Map(),nums=[],at2=[];let pins='',rows='';
- for(const[o,pt]of adj[sel]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
+/* 맵 하나의 지도와 정보: 맵 화면과 월드맵 팝업이 함께 쓴다 */
+function info(m){
+ const g=new Map(),nums=[],at2=[];let pins='',rows='';
+ for(const[o,pt]of adj[m.id]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
  for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1}(at2[i]??=[]).push(M[o].n);if(!ns.includes(i+1))ns.push(i+1)}
-  const t=M[o];rows+=`<li><a class="go" href="${link(t)}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
+  const t=M[o];rows+=`<li><a class="go" href="${link(t)}" data-o="${o}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
  const sp=spots(m,nums.length?g.size:0);nums.forEach((k,i)=>{const q=k.split(','),t=[...new Set(at2[i])].join(' / ');pins+=`<span class="dn" style="left:${cl(q[0])*100}%;top:${cl(q[1])*100}%" title="${esc(t)}">${i+1}<span class="nl">${esc(t)}</span></span>`});
- $('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2><p class="lead">${esc(m.e)} · ${esc(m.a)}</p>`+
+ return `<p class="lead">${esc(m.e)} · ${esc(m.a)}</p>`+
  (sp.bar?`<div class="tgs" role="group" aria-label="지도에 표시할 것">${sp.bar}</div>`:'')+
  `<div class="window pic${TG.map(([k])=>off[k]?' off-'+k:'').join('')}" id="pic">${m.img?`<div><img src="${m.img}" alt="${esc(m.n)} 지도" width="${m.w}" height="${m.h}">${sp.pins}${pins}</div>`:'<p>지도 그림이 없는 맵입니다.</p>'}</div>`+
  (sp.rows?`<div class="nms"><h3>네임드·보스</h3><ul class="gos">${sp.rows}</ul></div>`:'')+
- `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>');
- $('view').classList.toggle('off-n',!!off.n);labels();document.querySelector('.pic img')?.addEventListener('load',labels)}
+ `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>')}
+const shown=e=>{e.classList.toggle('off-n',!!off.n);labels();e.querySelector('.pic img')?.addEventListener('load',labels)};
+function single(){
+ const m=M[sel];$('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2>`+info(m);shown($('view'))}
+/* 월드맵에서 누른 맵을 팝업으로 연다. 이어지는 할로우 맵은 팝업 안에서 바뀐다 */
+function pop(id){
+ const m=M[id],p=$('pop');last=id;marks.forEach(e=>e.classList.toggle('last',e.dataset.m==id));ap();
+ $('popb').innerHTML=`<div class="poph"><h2 id="popt" tabindex="-1">${esc(m.n)}</h2><button class="btn-b" data-x><img src="../assets/btn-b.png" alt="" width="96" height="96">닫기</button></div>`+info(m);
+ if(!p.open)p.showModal();$('popb').scrollTop=0;$('popt').focus();shown($('popb'))}
 
 let marks=[];
 /* 할로우 월드맵: 끌기, 휠, 두 손가락 확대 */
 function ap(){$('g').setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);const px=Math.max(12,Math.min(9*T.k,20));$('s').style.setProperty('--fs',px/T.k+'px');names2(px)}
+/* 점이 작을 때를 위해 누른 곳에서 16px 안의 가장 가까운 점을 찾는다 */
+function near(x,y){const r=$('s').getBoundingClientRect();let d=16,t=null;for(const e of marks){const m=M[e.dataset.m],q=Math.hypot(r.left+T.x+m.hx*T.k-x,r.top+T.y+m.hy*T.k-y);if(q<d){d=q;t=e}}return t}
 /* 이름은 서로 겹치지 않는 것만 보인다(마지막에 본 맵, 고른 지역이 먼저) */
 function names2(px){const put=[],far=T.k<1.25;
  for(const e of marks){const m=M[e.dataset.m],w=m.n.length*px*.9+6,x=m.hx*T.k-w/2,y=m.hy*T.k+6*T.k,ok=(!far||m.a==area||m.id==last)&&!put.some(b=>x<b[0]+b[2]&&b[0]<x+w&&Math.abs(y-b[1])<px+3);
@@ -323,7 +348,7 @@ function world(){
  let h=`<image href="${D.bg}" width="1920" height="1080"/>`;
  for(const l of L){const a=M[l.a],b=M[l.b];if(a.hx==null||b.hx==null)continue;h+=`<path class="hl${area&&(a.a==area||b.a==area)?' on':''}" d="M${a.hx} ${a.hy}L${b.hx} ${b.hy}"/>`}
  for(const m of A)if(m.hx!=null)h+=`<g class="mk${area&&m.a!=area?' dim':''}${area&&m.a==area?' own':''}${m.id==last?' last':''}" data-m="${m.id}"><title>${esc(m.n)}</title><circle cx="${m.hx}" cy="${m.hy}" r="6" fill="${COL[m.a]}"${m.est?' fill-opacity=".45" stroke-dasharray="3 2" style="stroke:#fff"':''}/><text x="${m.hx}" y="${m.hy+7}" dy="1em">${esc(m.n)}</text></g>`;
- $('view').innerHTML=`<h2>${area||'할로우 에리어 전체'}</h2><p class="lead">점을 누르면 맵이 열립니다. 점선 테두리는 대략적인 위치입니다.</p><div class="window" id="v"><svg id="s"><g id="g">${h}</g></svg><div id="z"><button class="b" data-z="1.4" aria-label="확대">＋</button><button class="b" data-z=".7" aria-label="축소">－</button><button class="b" data-z="0">전체 보기</button></div></div>`;
+ $('view').innerHTML=`<h2>${area||'할로우 에리어 전체'}</h2><p class="lead">점을 누르면 지도와 정보가 뜹니다. 점선 테두리는 대략적인 위치입니다.</p><div class="window" id="v"><svg id="s"><g id="g">${h}</g></svg><div id="z"><button class="b" data-z="1.4" aria-label="확대">＋</button><button class="b" data-z=".7" aria-label="축소">－</button><button class="b" data-z="0">전체 보기</button></div></div>`;
  box=[0,0,1920,1080];const a=area?A.filter(m=>m.a==area&&m.hx!=null):[];
  if(a.length>1){const X=a.map(m=>m.hx),Y=a.map(m=>m.hy),x=Math.min(...X)-70,y=Math.min(...Y)-50;box=[x,y,Math.max(...X)+70-x,Math.max(...Y)+50-y]}
  marks=[...document.querySelectorAll('#g .mk')].sort((a,b)=>(b.dataset.m==last)-(a.dataset.m==last)||(M[b.dataset.m].a==area)-(M[a.dataset.m].a==area)||(M[a.dataset.m].est-M[b.dataset.m].est));
@@ -332,11 +357,11 @@ function world(){
  s.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
   if(pts.size==2){const D2=()=>{const a=[...pts.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])},d0=D2();pts.set(e.pointerId,n);const b=[...pts.values()],r=s.getBoundingClientRect();if(dr)dr.m=99;zoom(D2()/(d0||1),(b[0][0]+b[1][0])/2-r.left,(b[0][1]+b[1][1])/2-r.top);return}
   T.x+=n[0]-o[0];T.y+=n[1]-o[1];pts.set(e.pointerId,n);if(dr)dr.m=Math.max(dr.m,Math.hypot(n[0]-dr.x,n[1]-dr.y));lim();ap()};
- s.onpointerup=s.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size){if(dr&&dr.m<5&&dr.t&&e.type=='pointerup'){const m=M[dr.t.dataset.m];location.hash=link(m)}dr=null}};
+ s.onpointerup=s.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size){if(dr&&dr.m<5&&e.type=='pointerup'&&(dr.t||=near(e.clientX,e.clientY))){pop(+dr.t.dataset.m)}dr=null}};
  s.addEventListener('wheel',e=>{e.preventDefault();const r=s.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  $('z').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;if(+b.dataset.z)zoom(+b.dataset.z);else{box=[0,0,1920,1080];fit()}}}
 
-function draw(){box=null;sel!=null?single():v=='S'?town():v[0]=='H'?world():floor()}
+function draw(){$('pop').close();box=null;sel!=null?single():v=='S'?town():v[0]=='H'?world():floor()}
 function route(){
  const[a,b]=location.hash.slice(1).split('/'),was=v+(sel??'');v=a=='S'||a=='H'||FL.includes(a)||/^H[1-8]$/.test(a)?a:'S';
  area=/^H\d/.test(v)?AR[v.slice(1)-1]:null;sel=b&&M[b]&&b!='S'&&(M[b].g==v||v[0]=='H'&&M[b].g=='H')?+b:null;
@@ -347,14 +372,17 @@ function route(){
 const hi=(id,on)=>{document.querySelectorAll('#view [data-m]').forEach(e=>e.classList.toggle('hov',on&&e.dataset.m==id));document.querySelectorAll('#view .ln').forEach(e=>e.classList.toggle('hov',on&&(e.dataset.a==id||e.dataset.b==id)))};
 for(const t of['mouseover','mouseout'])document.addEventListener(t,e=>{const x=e.target.closest?.('[data-h],.card');if(x)hi(x.dataset.h||x.dataset.m,t=='mouseover')});
 $('nav').onclick=e=>{const b=e.target.closest('[data-gr]');if(b){open=open==b.dataset.gr?null:b.dataset.gr;menu()}};
-$('view').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const k=b.dataset.tg;off[k]=!off[k];b.setAttribute('aria-pressed',!off[k]);$('pic').classList.toggle('off-'+k,off[k]);if(k=='n')$('view').classList.toggle('off-n',off.n);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const k=b.dataset.tg;off[k]=!off[k];b.setAttribute('aria-pressed',!off[k]);$('pic').classList.toggle('off-'+k,off[k]);if(k=='n')($('pop').open?$('popb'):$('view')).classList.toggle('off-n',off.n);
  try{localStorage.setItem('sao-hf-pins',JSON.stringify(off))}catch{}labels()});
+$('pop').addEventListener('close',()=>{if(!$('pop').open)$('popb').innerHTML=''});
+$('pop').onclick=e=>{const g=e.target.closest('.go[data-o]');if(e.target==$('pop')||e.target.closest('[data-x]'))$('pop').close();
+ else if(g){if(M[g.dataset.o].g=='H'&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();pop(+g.dataset.o)}}};
 $('here').onclick=()=>$('side').classList.toggle('open');
 $('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),r=$('res');if(!q){r.style.display='none';return}
  const h=A.filter(m=>(m.n+' '+m.e+' '+m.a+' '+(m.in||'')+' '+m.id).toLowerCase().includes(q)).slice(0,60);
  r.innerHTML=h.map(m=>`<a href="${link(m)}">${esc(m.n)}<br><small>${esc(m.a)} · ${esc(m.e)}</small></a>`).join('')||'<p>찾는 맵이 없습니다.</p>';r.style.display='block'};
 document.addEventListener('click',e=>{if(!e.target.closest('.sw')||e.target.closest('#res a'))$('res').style.display='none'});
-let rw=innerWidth;addEventListener('resize',()=>{if(box)fit();else if(rw!=innerWidth)sel==null?draw():labels();rw=innerWidth});
+let rw=innerWidth;addEventListener('resize',()=>{if(box){fit();labels()}else if(rw!=innerWidth)sel==null?draw():labels();rw=innerWidth});
 addEventListener('hashchange',route);route();
   </script>
 </body>
