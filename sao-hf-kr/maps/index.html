@@ -118,6 +118,20 @@
     .nl.no { display:none; }
     .nn { display:block; width:24px; height:24px; flex:none; border:2px solid #fff; border-radius:4px; background:#c9342c; color:#fff; font:700 13px/20px var(--body); text-align:center; }
     .pic .dn { z-index:2; }
+    .np { display:block; width:26px; height:26px; flex:none; border:2px solid #fff; border-radius:50%; background:var(--sky-deep); color:#fff; font:700 14px/21px var(--body); text-align:center; }
+    .pn-p { z-index:1; }
+    .kp { display:block; width:24px; height:24px; flex:none; padding:3px; border:2px solid #4a2d00; border-radius:50%; background:#ffd56f; }
+    .kp svg, .pn .kp svg, .tg .kp svg { width:100%; height:100%; }
+    .tg .kp { width:20px; height:20px; padding:2px; }
+    .tg .np { width:20px; height:20px; font-size:11px; line-height:16px; }
+    .tbl { overflow-x:auto; padding:0; }
+    .tbl table { width:100%; min-width:560px; border-collapse:collapse; background:#fff; }
+    .tbl th, .tbl td { padding:9px 14px; border-bottom:1px solid var(--gray); text-align:left; }
+    .tbl thead th { background:var(--sky-pale); color:var(--navy); }
+    .tbl a:hover { text-decoration:underline; }
+    .days .go, .go.one { flex-wrap:nowrap; }
+    .days b { flex:none; min-width:4.2em; }
+    .off-p .pn-p, .off-k .pn-k,
     .off-m .dn, .off-b .pn-b, .off-d .pn-d, .off-n .pn-n, .off-n .nms { display:none; }
     .tgs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
     .tg { min-height:40px; gap:8px; }
@@ -239,7 +253,7 @@ function menu(){
  const maps=ms=>`<ul class="lv3">${ms.map(m=>`<li><a href="${link(m)}" data-h="${m.id}"${m.id==sel?' aria-current="true"':''}>${esc(m.n)}</a></li>`).join('')}</ul>`;
  const it=(h,t,on,sub='')=>`<li><a class="lv1" href="#${h}"${on?' aria-current="true"':''}>${t}</a>${sub}</li>`;
  $('nav').innerHTML='<ul>'+(H?it('H','전체',v=='H')+AR.map((a,i)=>it('H'+(i+1),`<i class="dot" style="background:${COL[a]}"></i>${sh(a)}`,a==area,a==area?maps(list('H',a)):'')).join(''):
- it('S','아크 소피아',v=='S')+GR.map(([n,fs])=>{const o=open==n;return `<li><button class="lv1" data-gr="${n}" aria-expanded="${o}"${fs.includes(v)?' data-in':''}>${n}</button>${o?`<ul class="lv2">${fs.map(f=>`<li><a href="#${f}"${f==v?' aria-current="true"':''}>${fln(f)}</a>${f==v?maps(list(f)):''}</li>`).join('')}</ul>`:''}</li>`}).join(''))+'</ul>';
+ it('S','아크 소피아',v=='S'&&sel==null,v=='S'?maps(M.S.in.map(i=>M[i])):'')+GR.map(([n,fs])=>{const o=open==n;return `<li><button class="lv1" data-gr="${n}" aria-expanded="${o}"${fs.includes(v)?' data-in':''}>${n}</button>${o?`<ul class="lv2">${fs.map(f=>`<li><a href="#${f}"${f==v?' aria-current="true"':''}>${fln(f)}</a>${f==v?maps(list(f)):''}</li>`).join('')}</ul>`:''}</li>`}).join(''))+'</ul>';
  $('here').textContent=(v=='S'?'아크 소피아':H?(area?sh(area):'할로우 전체'):fln(v))+(sel!=null?' › '+M[sel].n:'')}
 
 function wrap(s,n){if(s.length<=n)return[s];const o=[''];for(const x of s.split(' ')){if((o.at(-1)+' '+x).length>n&&o.at(-1))o.push(x);else o[o.length-1]=(o.at(-1)+' '+x).trim()}return o.length>2?[o[0],o.slice(1).join(' ')]:o}
@@ -278,54 +292,65 @@ function floor(){
  $('view').innerHTML=`<h2>${fln(v)}</h2>`+svg(w,y-GY,c+ln)}
 
 /* 아크 소피아: 마을 안 장소와 그 연결. 각 층은 "필드" 하나로 묶어 전이문 앞에 잇는다 */
+const DAY=['첫째 날','둘째 날','셋째 날','넷째 날'];
 function town(){
- const S=M.S,CW=200,CH=64,w=2*CW+80,at=[[.5,1],[0,2],[1,2],[1,3],[1,4]],xy=([c,r])=>[c*(CW+80),r*(CH+70)];
- const box=(p,t,cls)=>{const[x,y]=xy(p);names+=`<text class="t" x="${x+CW/2}" y="${y+39}">${esc(t)}</text>`;return `<rect class="k" x="${x}" y="${y}" width="${CW}" height="${CH}" rx="${cls?32:6}"/>`};
- const line=(p,q)=>{const a=xy(p),b=xy(q),s=a[1]==b[1],A=s?[a[0]+CW,a[1]+CH/2]:[a[0]+CW/2,a[1]+CH],B=s?[b[0],b[1]+CH/2]:[b[0]+CW/2,b[1]],y=(A[1]+B[1])/2;return `<g class="ln"><path d="${s?`M${A}L${B}`:`M${A}V${y}H${B[0]}V${B[1]}`}"/><circle cx="${A[0]}" cy="${A[1]}" r="5"/><circle cx="${B[0]}" cy="${B[1]}" r="5"/></g>`};
- const F=[.5,0],h=`<a href="#${FL[0]}" class="card town">${box(F,'필드',1)}</a>`+S.in.map((n,i)=>`<g class="card spot">${box(at[i],n)}</g>`).join('')+line(F,at[0])+S.ln.map(([i,j])=>line(at[i],at[j])).join('');
- $('view').innerHTML='<h2>아크 소피아</h2>'+svg(w,xy([0,4])[1]+CH,h)}
+ const S=M.S,ms=S.in.map(i=>M[i]),at=[[.5,0],[0,1],[1,1],[1,2],[1,3]],CX=W+80,w=W+CX,y=[64+GY];ms.forEach(size);
+ for(let r=0;r<3;r++)y.push(y[r]+Math.max(...ms.filter((_,i)=>at[i][1]==r).map(m=>m.ch))+GY);
+ ms.forEach((m,i)=>{m.x=at[i][0]*CX;m.y=y[at[i][1]]});const F={x:CX/2,y:0,ch:64};
+ /* 층 화면처럼 두 지도의 출입구 점을 곡선으로 잇는다 */
+ const pt=(m,o)=>P(m,m.lk.find(q=>q[2]==o)),line=(p,t,a,b)=>{const s=a.y==b.y,d=Math.max(46,Math.abs(t[1]-p[1])/2);
+  return `<g class="ln${last!=null&&(a.id==last||b.id==last)?' on':''}" data-a="${a.id}" data-b="${b.id}"><path d="M${p}C${p[0]} ${p[1]+d} ${t[0]} ${t[1]+(s?d:-d)} ${t}"/><circle cx="${p[0]}" cy="${p[1]}" r="5"/><circle cx="${t[0]}" cy="${t[1]}" r="5"/></g>`};
+ names+=`<text class="t" x="${w/2}" y="39">필드</text>`;
+ const h=`<a href="#${FL[0]}" class="card town"><rect class="k" x="${F.x}" y="0" width="${W}" height="64" rx="32"/></a>`+ms.map(m=>card(m,link(m),m.e)).join('')+ms[0].lk.filter(q=>!S.in.includes(q[2])).map(q=>{const t=P(ms[0],q);return line([q[2]=='F'?F.x+W*.7:t[0],64],t,F,ms[0])}).join('')+S.ln.map(([i,j])=>line(pt(ms[i],ms[j].id),pt(ms[j],ms[i].id),ms[i],ms[j])).join('');
+ $('view').innerHTML='<h2>아크 소피아</h2>'+svg(w,y[3]+ms[4].ch,h)+`<h3>가게와 주요 NPC</h3><ul class="gos">${ms.map(m=>npc(m,1)).join('')}</ul>`+`<h3>동료가 있는 곳</h3><p class="lead">동료는 하루가 지날 때마다 자리를 옮기고, 나흘마다 되풀이합니다. 이벤트나 파티 중에는 달라질 수 있습니다.</p><div class="window tbl"><table><thead><tr><th scope="col">동료</th>${DAY.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${S.dy.map(([n,d])=>`<tr><th scope="row">${n}</th>${d.map(i=>`<td><a href="${link(M[i])}">${esc(M[i].n)}</a></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 
 /* 상자 b, 문 d, 네임드 n: 끈 종류는 브라우저에 기억한다 */
 const IC={b:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9V7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2z" fill="#ffd56f" stroke="#4a2d00" stroke-width="1.6"/><path d="M3 9h14v8H3z" fill="#d98b1f" stroke="#4a2d00" stroke-width="1.6"/><path d="M8.5 8h3v4h-3z" fill="#fff" stroke="#4a2d00" stroke-width="1.2"/></svg>',
- d:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V7a6 6 0 0 1 12 0v11z" fill="#5fe08a" stroke="#063d1c" stroke-width="1.6"/><path d="M10 2v16" stroke="#063d1c" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.1" fill="#063d1c"/><circle cx="12.4" cy="11" r="1.1" fill="#063d1c"/></svg>',n:'<span class="nn" aria-hidden="true">N</span>',m:'<span class="dn" aria-hidden="true">1</span>'};
-const TG=[['m','이어지는 맵'],['b','보물상자'],['n','네임드·보스'],['d','문']],NK={NM:'네임드',HNM:'상위 네임드',SNM:'특수 네임드',BOSS:'보스'};
+ d:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V7a6 6 0 0 1 12 0v11z" fill="#5fe08a" stroke="#063d1c" stroke-width="1.6"/><path d="M10 2v16" stroke="#063d1c" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.1" fill="#063d1c"/><circle cx="12.4" cy="11" r="1.1" fill="#063d1c"/></svg>',n:'<span class="nn" aria-hidden="true">N</span>',p:'<span class="np" aria-hidden="true">★</span>',k:'<span class="kp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7h14l-1.2 10H4.2z" fill="#4a2d00"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="#4a2d00" stroke-width="1.8"/></svg></span>',m:'<span class="dn" aria-hidden="true">1</span>'};
+const TG=[['m','이어지는 맵'],['b','보물상자'],['n','네임드·보스'],['d','문'],['p','주요 NPC'],['k','가게']],NK={NM:'네임드',HNM:'상위 네임드',SNM:'특수 네임드',BOSS:'보스'};
 let off={};try{off=JSON.parse(localStorage.getItem('sao-hf-pins'))||{}}catch{}
 const at=q=>`left:${q[0]*100}%;top:${q[1]*100}%`;
 function spots(m,links){
  let i=0;const ns=(m.n2||[]).map(q=>({q,c:q[0]==null?'·':++i}));
- return{pins:(m.d||[]).map(q=>`<span class="pn pn-d" style="${at(q)}" title="문">${IC.d}</span>`).join('')+(m.b||[]).map(q=>`<span class="pn pn-b" style="${at(q)}" title="보물상자">${IC.b}</span>`).join('')+
+ return{pins:(m.np||[]).map(q=>`<span class="pn pn-${q[5]}" style="${at(q)}" title="${esc(q[2])}">${IC[q[5]]}<span class="nl">${esc(q[2])}</span></span>`).join('')+(m.d||[]).map(q=>`<span class="pn pn-d" style="${at(q)}" title="문">${IC.d}</span>`).join('')+(m.b||[]).map(q=>`<span class="pn pn-b" style="${at(q)}" title="보물상자">${IC.b}</span>`).join('')+
   ns.filter(x=>x.q[0]!=null).map(({q,c})=>`<span class="pn pn-n" style="${at(q)}" title="${esc(q[2])}"><span class="nn">${c}</span><span class="nl">${esc(q[2])}</span></span>`).join(''),
-  bar:TG.map(([k,t])=>{const c=k=='m'?links:(k=='n'?m.n2:m[k])?.length;return c?`<button class="b tg" data-tg="${k}" aria-pressed="${!off[k]}">${IC[k]}${t} ${c}</button>`:''}).join(''),
+  bar:TG.map(([k,t])=>{const c=k=='m'?links:k=='p'||k=='k'?(m.np||[]).filter(q=>q[5]==k).length:m[k=='n'?'n2':k]?.length;return c?`<button class="b tg" data-tg="${k}" aria-pressed="${!off[k]}">${IC[k]}${t} ${c}</button>`:''}).join(''),
   rows:ns.map(({q,c})=>`<li><div class="go nm"><span class="nn">${c}</span><span>${esc(q[2])}<br><small>${NK[q[4]]} · ${esc(q[3])}${q[0]==null?' · 지도 밖':''}</small></span></div></li>`).join('')}}
 /* 이름을 아래, 위, 오른쪽, 왼쪽 순서로 겹치지 않는 곳에 놓는다. 맵 이름이 먼저이고, 자리가 없으면 숨긴다(아래 목록에 있다) */
 function labels(){
  const f=document.querySelector('.pic');if(!f)return;const F=f.getBoundingClientRect(),R=e=>e.getBoundingClientRect(),hit=(r,b)=>r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom,nn=[];
  /* 같은 자리의 네임드는 옆으로 벌린다 */
  if(!off.n)for(const p of f.querySelectorAll('.pn-n')){const e=p.firstChild;let r;for(const d of[1,-1]){let x=0,b;p.style.marginLeft='';r=R(e);while(Math.abs(x)<400&&(b=nn.find(b=>hit(r,b)))){x+=d>0?b.right-r.left+1:b.left-r.right-1;p.style.marginLeft=x+'px';r=R(e)}if(r.right<=F.right)break}nn.push(r)}
- const pin=[...f.querySelectorAll('.dn')].map(R).filter(r=>r.width).concat(nn),obj=[...f.querySelectorAll('.pn-b,.pn-d')].map(R).filter(r=>r.width),txt=[];
+ const pin=[...f.querySelectorAll('.dn,.np,.kp')].map(R).filter(r=>r.width).concat(nn),obj=[...f.querySelectorAll('.pn-b,.pn-d')].map(R).filter(r=>r.width),txt=[];
  const put=(e,soft)=>{e.className='nl';e.style.transform='';const p=R(e.closest('.dn')||e.parentNode.firstChild),b=R(e),w=b.width,h=b.height;if(!w)return;
   const cx=(p.left+p.right)/2,cy=(p.top+p.bottom)/2,X=Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx)),dy=(p.height+h)/2+2,dx=(p.width+w)/2+3;
   const C=[[X,cy+dy],[X,cy-dy],[cx+dx,cy],[cx-dx,cy]];for(const y of[dy,-dy])for(const x of[w/2,-w/2])C.push([Math.max(F.left+4+w/2,Math.min(F.right-4-w/2,cx+x)),cy+y]);for(const y of[dy+h,-dy-h])C.push([X,cy+y]);
   for(const block of soft?[pin.concat(txt,obj),pin.concat(txt)]:[pin.concat(txt,obj)])for(const[x,y]of C){const r={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
    if(r.left>=F.left+2&&r.right<=F.right-2&&r.top>=F.top+2&&r.bottom<=F.bottom-2&&!block.some(b=>hit(r,b))){e.style.transform=`translate(${x-(b.left+b.right)/2}px,${y-(b.top+b.bottom)/2}px)`;txt.push(r);return}}
   e.className='nl no'};
- f.querySelectorAll('.dn .nl').forEach(e=>put(e,1));f.querySelectorAll('.pn-n .nl').forEach(e=>put(e,0))}
+ f.querySelectorAll('.dn .nl').forEach(e=>put(e,1));f.querySelectorAll('.pn-n .nl,.pn-p .nl,.pn-k .nl').forEach(e=>put(e,0))}
 
 /* 맵 하나의 지도와 정보: 맵 화면과 월드맵 팝업이 함께 쓴다 */
+const TO=o=>o=='F'?{n:'전이문',a:'각 층으로 이동',href:'#'+FL[0]}:M[o];
 function info(m){
  const g=new Map(),nums=[],at2=[];let pins='',rows='';
- for(const[o,pt]of adj[m.id]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
- for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1}(at2[i]??=[]).push(M[o].n);if(!ns.includes(i+1))ns.push(i+1)}
-  const t=M[o];rows+=`<li><a class="go" href="${link(t)}" data-o="${o}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
+ for(const[o,pt]of m.lk?m.lk.map(([x,y,o])=>[o,[x,y]]):adj[m.id]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
+ for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1}(at2[i]??=[]).push(TO(o).n);if(!ns.includes(i+1))ns.push(i+1)}
+  const t=TO(o);rows+=`<li><a class="go" href="${t.href||link(t)}" data-o="${o}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
  const sp=spots(m,nums.length?g.size:0);nums.forEach((k,i)=>{const q=k.split(','),t=[...new Set(at2[i])].join(' / ');pins+=`<span class="dn" style="left:${cl(q[0])*100}%;top:${cl(q[1])*100}%" title="${esc(t)}">${i+1}<span class="nl">${esc(t)}</span></span>`});
  return `<p class="lead">${esc(m.e)} · ${esc(m.a)}</p>`+
  (sp.bar?`<div class="tgs" role="group" aria-label="지도에 표시할 것">${sp.bar}</div>`:'')+
  `<div class="window pic${TG.map(([k])=>off[k]?' off-'+k:'').join('')}" id="pic">${m.img?`<div><img src="${m.img}" alt="${esc(m.n)} 지도" width="${m.w}" height="${m.h}">${sp.pins}${pins}</div>`:'<p>지도 그림이 없는 맵입니다.</p>'}</div>`+
  (sp.rows?`<div class="nms"><h3>네임드·보스</h3><ul class="gos">${sp.rows}</ul></div>`:'')+
+ (m.np?.length?`<h3>가게와 주요 NPC</h3><ul class="gos">${npc(m)}</ul>`:'')+
+ (m.g=='S'?mates(m):'')+
  `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>')}
+/* 가게와 NPC 목록. 전체 화면에서는 장소로 가는 링크가 된다 */
+const npc=(m,to)=>m.np.map(q=>{const t=to?'a':'div';return `<li><${t} class="go one${to?'':' nm'}"${to?` href="${link(m)}"`:''}>${IC[q[5]]}<span>${esc(q[2])}${q[2]==q[3]?'':` <small>${esc(q[3])}</small>`}<br><small>${to?esc(m.n)+' · ':''}${esc(q[4])}</small></span></${t}></li>`}).join('');
+const mates=m=>{const r=DAY.map((d,i)=>[d,M.S.dy.filter(x=>x[1][i]==m.id).map(x=>x[0])]);return r.some(x=>x[1].length)?`<h3>이곳에 오는 동료</h3><p class="lead">나흘마다 되풀이합니다. 이벤트나 파티 중에는 달라질 수 있습니다.</p><ul class="gos days">${r.map(([d,n])=>`<li><div class="go nm"><b>${d}</b><span>${n.join(', ')||'없음'}</span></div></li>`).join('')}</ul>`:''};
 const shown=e=>{e.classList.toggle('off-n',!!off.n);labels();e.querySelector('.pic img')?.addEventListener('load',labels)};
 function single(){
- const m=M[sel];$('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2>`+info(m);shown($('view'))}
+ const m=M[sel];$('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):v=='S'?'아크 소피아 전체':fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2>`+info(m);shown($('view'))}
 /* 월드맵에서 누른 맵을 팝업으로 연다. 이어지는 할로우 맵은 팝업 안에서 바뀐다 */
 function pop(id){
  const m=M[id],p=$('pop');last=id;marks.forEach(e=>e.classList.toggle('last',e.dataset.m==id));ap();
