@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>맵 공략 - 소드 아트 온라인 Re: 할로우 프래그먼트 한글패치</title>
+  <meta name="description" content="Steam 「SWORD ART ONLINE Re: Hollow Fragment」 맵 공략. 아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구를 한국어로 볼 수 있습니다.">
+  <link rel="canonical" href="https://rnrmfdlapdlf.github.io/sao-hf-kr/maps/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rnrmfdlapdlf의 프로젝트">
+  <meta property="og:title" content="소드 아트 온라인 Re: 할로우 프래그먼트 맵 공략">
+  <meta property="og:description" content="아인크라드 76~100층과 할로우 에리어의 지도, 맵끼리 이어지는 출입구">
+  <meta property="og:url" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/maps/">
+  <meta property="og:image" content="https://rnrmfdlapdlf.github.io/sao-hf-kr/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c97e2'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23ffd56f' stroke-width='2'/%3E%3Cpath d='M10 21L22 11M18 10h4v4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/fonts/gyeonggi-title.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --sky:#2c97e2; --sky-deep:#1c6fb5; --sky-pale:#e6f3fc; --teal:#2aa3b5; --teal-deep:#1d7f90;
+      --paper:#f7f8fa; --gray:#e1e0de; --gray-deep:#c5c8cc; --ink:#3a3d44; --mute:#6b7280; --gold:#ffd56f; --gold-deep:#e8a92a; --navy:#0f3876;
+      --title:"GyeonggiTitle", "Malgun Gothic", sans-serif;
+      --body:"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font:1rem/1.6 var(--body); background:var(--sky-pale); word-break:keep-all; }
+    a { color:inherit; text-decoration:none; }
+    button, input { font:inherit; color:inherit; }
+    button { cursor:pointer; }
+    :focus-visible { outline:3px solid var(--gold-deep); outline-offset:2px; }
+    .wrap { width:min(1280px, calc(100% - 40px)); margin-inline:auto; }
+
+    .topbar { position:sticky; top:0; z-index:10; background:repeating-linear-gradient(#fff 0 3px, #eef0f1 3px 5px); border-bottom:2px solid var(--gray-deep); box-shadow:0 4px 12px #1c4a7a33; }
+    .topbar-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .logo-mini { display:flex; align-items:center; gap:12px; min-width:0; font:1.25rem/1 var(--title); color:var(--ink); white-space:nowrap; }
+    .logo-mini img { display:block; height:34px; width:auto; flex-shrink:0; filter:drop-shadow(0 0 1px #1c6fb5) drop-shadow(0 0 1px #1c6fb5) drop-shadow(0 0 2px #1c6fb5); }
+    .logo-mini span { overflow:hidden; text-overflow:ellipsis; }
+    .btn-b { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; padding:4px 2px; font:1.2rem/1 var(--title); color:var(--ink); white-space:nowrap; transition:transform .15s; }
+    .btn-b img { width:32px; height:32px; filter:drop-shadow(0 1px 2px #0005); }
+    .btn-b:hover { transform:translateY(-2px); }
+
+    .page { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 22l10 10-10 10-10-10z' fill='%23ffffff' fill-opacity='.55'/%3E%3Cpath d='M0 0l5 5-5 5-5-5zM64 0l5 5-5 5-5-5zM0 64l5 5-5 5-5-5zM64 64l5 5-5 5-5-5z' fill='%23ffffff' fill-opacity='.4'/%3E%3C/svg%3E") 0 0/64px 64px, linear-gradient(#e6f3fc, #cfe8f8); }
+    ul { margin:0; padding:0; list-style:none; }
+    small { color:var(--mute); font-size:.82rem; }
+    .dot { display:inline-block; width:10px; height:10px; margin-right:8px; border:1px solid #0005; transform:rotate(45deg); }
+    .window { border:2px solid #fff; border-radius:6px; background:var(--paper); box-shadow:0 0 0 1px var(--gray-deep), 0 8px 20px #0b3a7a40; }
+    .b { display:inline-flex; align-items:center; min-height:34px; padding:0 14px; border:2px solid #fff; border-radius:18px; background:repeating-linear-gradient(#fff 0 3px, #e9ebec 3px 5px); box-shadow:0 0 0 1px var(--gray-deep), 0 2px 0 #9aa4ad; font:1rem/1 var(--title); white-space:nowrap; }
+
+    /* 상단 메뉴 */
+    .menu { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; padding:18px 0; }
+    h1 { margin:0; font:1.6rem/1.2 var(--title); font-weight:normal; letter-spacing:2px; color:var(--navy); text-shadow:0 2px 0 #fff; }
+    .tabs { display:flex; gap:10px; }
+    .tabs a { min-height:44px; padding:0 22px; border-radius:24px; font-size:1.15rem; }
+    .tabs [aria-current=true] { background:linear-gradient(#ffeab0, var(--gold)); box-shadow:0 0 0 1px var(--gold-deep), 0 2px 0 #b9821a; }
+    .sw { position:relative; margin-left:auto; }
+    #q { width:250px; min-height:42px; padding:0 16px; border:2px solid #fff; border-radius:22px; background:#fff; box-shadow:0 0 0 1px var(--gray-deep); }
+    #res { position:absolute; z-index:9; right:0; top:48px; display:none; width:340px; max-width:calc(100vw - 32px); max-height:60vh; overflow:auto; border:2px solid #fff; border-radius:6px; background:var(--paper); box-shadow:0 0 0 1px var(--gray-deep), 0 8px 20px #0b3a7a40; }
+    #res a { display:block; padding:8px 14px; border-bottom:1px solid var(--gray); line-height:1.4; }
+    #res a:hover { background:var(--sky-pale); }
+    #res p { margin:12px; }
+
+    /* 왼쪽 메뉴 */
+    .cols { display:grid; grid-template-columns:250px minmax(0, 1fr); gap:22px; align-items:start; padding-bottom:50px; }
+    #side { position:sticky; top:80px; max-height:calc(100dvh - 100px); overflow:auto; }
+    #here { display:none; }
+    .lv1 { display:flex; align-items:center; width:100%; min-height:46px; padding:6px 14px; border:0; border-bottom:1px solid var(--gray); background:none; font:1.12rem/1.3 var(--title); text-align:left; }
+    button.lv1::after { content:""; width:8px; height:8px; margin-left:auto; border:solid var(--mute); border-width:0 2px 2px 0; transform:rotate(-45deg); }
+    button.lv1[aria-expanded=true]::after { transform:rotate(45deg); }
+    .lv1:hover, .lv2 a:hover, .lv3 a:hover { background:var(--sky-pale); }
+    .lv1[aria-current] { background:linear-gradient(90deg, var(--teal), #53bfce); color:#fff; }
+    .lv1[data-in] { color:var(--sky-deep); }
+    .lv2 { border-bottom:1px solid var(--gray); background:#fff; }
+    .lv2 > li > a { display:block; padding:8px 14px 8px 28px; font:1.02rem/1.3 var(--title); }
+    .lv2 > li > a[aria-current] { background:var(--sky); color:#fff; }
+    .lv3 { padding:4px 0; border-bottom:1px solid var(--gray); background:#fff; }
+    .lv3 a { display:block; padding:5px 12px 5px 28px; font-size:.9rem; line-height:1.45; }
+    .lv2 .lv3 a { padding-left:42px; }
+    .lv3 a[aria-current] { background:linear-gradient(#ffeab0, var(--gold)); font-weight:700; }
+
+    /* 오른쪽 내용 */
+    #view h2 { margin:0 0 12px; font:1.7rem/1.3 var(--title); font-weight:normal; letter-spacing:1px; color:var(--navy); text-shadow:0 2px 0 #fff; }
+    #view h3 { margin:24px 0 12px; font:1.25rem/1.3 var(--title); font-weight:normal; color:var(--navy); text-shadow:0 2px 0 #fff; }
+    .lead { margin:-6px 0 14px; color:#3d5a78; font-size:.95rem; }
+    .back { margin-bottom:14px; }
+    .sheet { padding:18px; }
+    .flow { display:block; width:100%; height:auto; margin:auto; }
+    .card rect.k { fill:#fff; stroke:var(--gray-deep); stroke-width:1.5; }
+    .card rect.scr { fill:var(--navy); }
+    .card.boss rect.k { stroke:#d0453c; }
+    .card.town rect.k { fill:var(--gold); stroke:var(--gold-deep); stroke-width:2; }
+    .card.spot rect.k { stroke:var(--teal); stroke-width:2; }
+    .card.last rect.k { stroke:var(--gold-deep); stroke-width:4; }
+    .card.hov rect.k, .card:focus-visible rect.k { stroke:var(--sky); stroke-width:4; }
+    .names { pointer-events:none; }
+    .names text { fill:var(--ink); font:16px var(--title); text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:6px; stroke-linejoin:round; }
+    .names .t { font-size:21px; fill:#5a3d00; stroke:none; }
+    .names .s, .note { fill:var(--mute); font:12.5px var(--body); text-anchor:middle; }
+    .ln { pointer-events:none; }
+    .ln path { fill:none; stroke:var(--gold-deep); stroke-width:3; stroke-linejoin:round; }
+    .ln circle { fill:var(--gold); stroke:#5a3d00; stroke-width:1.5; }
+    .ln.on path, .ln.hov path { stroke:#e0701a; stroke-width:5.5; }
+    .pic { padding:28px; background:var(--navy); text-align:center; }
+    .pic div { position:relative; display:inline-block; line-height:0; }
+    .pic img { width:auto; height:auto; max-width:100%; max-height:70vh; }
+    .pic p { margin:0; color:#dbe9f7; }
+    .dn { width:26px; height:26px; flex:none; border:2px solid #fff; border-radius:50%; background:var(--gold); box-shadow:0 0 0 1px var(--gold-deep); color:#5a3d00; font:700 13px/22px var(--body); text-align:center; }
+    .pic .dn { position:absolute; transform:translate(-50%, -50%); }
+    .dn.x { background:var(--gray); box-shadow:0 0 0 1px var(--gray-deep); }
+    .gos { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
+    .go { display:flex; flex-wrap:wrap; gap:8px; align-items:center; height:100%; padding:10px 14px; border:1px solid var(--gray-deep); border-radius:6px; background:#fff; line-height:1.4; }
+    .go:hover { border-color:var(--sky); background:var(--sky-pale); }
+
+    /* 할로우 월드맵 */
+    #v { position:relative; overflow:hidden; aspect-ratio:16/10; max-height:calc(100dvh - 120px); width:100%; background:#04121a; }
+    #s { display:block; width:100%; height:100%; touch-action:none; cursor:grab; user-select:none; }
+    #s:active { cursor:grabbing; }
+    #z { position:absolute; left:12px; bottom:14px; display:flex; gap:8px; }
+    .mk { cursor:pointer; }
+    .mk circle { stroke:#04121a; stroke-width:1.5; }
+    .mk text { fill:#fff; font-size:var(--fs); paint-order:stroke; stroke:#04121a; stroke-width:3px; text-anchor:middle; }
+    .mk text { display:none; pointer-events:none; }
+    .mk.nm text, .mk.hov text, .mk:hover text { display:inline; }
+    .mk.dim { opacity:.55; }
+    .mk.last circle, .mk.hov circle { stroke:#fff; stroke-width:4; }
+    .hl { fill:none; stroke:#fff; stroke-width:1.6; opacity:.5; pointer-events:none; }
+    .hl.on { stroke:var(--gold); stroke-width:3; opacity:1; }
+
+    footer { padding:22px 0 24px; background:var(--paper); border-top:3px solid var(--sky); }
+    footer p { margin:0; font-size:.88rem; color:var(--mute); }
+    footer p + p { margin-top:4px; }
+
+    @media (max-width:860px) {
+      .wrap { width:calc(100% - 32px); }
+      .menu { padding:14px 0; }
+      .tabs a { padding:0 16px; }
+      .sw, #q { width:100%; margin:0; }
+      #res { width:100%; }
+      .cols { grid-template-columns:minmax(0, 1fr); gap:16px; }
+      #side { position:static; max-height:none; }
+      #here { display:flex; align-items:center; width:100%; min-height:48px; padding:6px 14px; border:0; background:none; font:1.1rem/1.3 var(--title); text-align:left; }
+      #here::after { content:"목록 열기"; margin-left:auto; padding-left:10px; flex:none; color:var(--sky-deep); font-size:.95rem; }
+      #side.open #here::after { content:"목록 닫기"; }
+      #nav { display:none; border-top:1px solid var(--gray); }
+      #side.open #nav { display:block; }
+      .sheet { padding:8px; }
+      .pic { padding:20px; }
+      #v { aspect-ratio:1; }
+    }
+    @media (max-width:640px) { .btn-b { font-size:1.05rem; } .logo-mini span { font-size:1.05rem; } }
+    @media (max-width:480px) { .logo-mini span { font-size:.82rem; } .btn-b { font-size:.95rem; } .btn-b img { width:28px; height:28px; } .bb-more { display:none; } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo-mini" href="../" aria-label="한글패치 소개 페이지로"><span>소드 아트 온라인 Re: 할로우 프래그먼트</span></a>
+      <a class="btn-b" href="../"><img src="../assets/btn-b.png" alt="" width="96" height="96">패치 소개<span class="bb-more"> 보기</span></a>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="wrap">
+      <div class="menu">
+        <h1>맵 공략</h1>
+        <nav class="tabs" aria-label="지역 고르기"><a class="b" id="tA" href="#S">아인크라드</a><a class="b" id="tH" href="#H">할로우 에리어</a></nav>
+        <div class="sw"><input id="q" type="search" placeholder="맵 이름 찾기 (한글·영어)" aria-label="맵 이름 찾기"><div id="res"></div></div>
+      </div>
+      <div class="cols">
+        <div class="window" id="side"><button id="here"></button><nav id="nav" aria-label="층과 맵 목록"></nav></div>
+        <main id="view"></main>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>비영리 팬 번역 프로젝트이며, 원작의 저작권은 권리자에게 있습니다.</p>
+      <p>글꼴: 경기천년체 © GYEONGGI PROVINCE</p>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script>
+const M=D.maps,L=D.links,$=i=>document.getElementById(i),adj={};
+L.forEach((l,i)=>{(adj[l.a]??=[]).push([l.b,l.pa,i]);(adj[l.b]??=[]).push([l.a,l.pb,i])});
+const COL={'셀벤디스 밀림 에리어':'#5fe08a','아레바스트 이계 에리어':'#c79bff','지리오기아 대공동 에리어':'#5aa9ff','그레스리프 해안 에리어':'#ffd166','바스테아 게이트 부유 유적 에리어':'#7df0ea','관리 구역 에리어':'#ffffff','개발 기밀 에리어':'#ff8fc7','유기 에리어':'#ff8a5c'};
+const AR=Object.keys(COL),sh=a=>a.replace(/ 에리어$/,''),A=Object.values(M);
+const FL=[...new Set(A.map(m=>m.g))].filter(g=>/^F/.test(g)).sort((a,b)=>a.slice(1)-b.slice(1));
+const GR=[['70층대',70],['80층대',80],['90층대',90],['100층',100]].map(([n,s])=>[n,FL.filter(f=>+f.slice(1)>=s&&+f.slice(1)<s+10)]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fln=g=>g.slice(1)+'층',cl=v=>Math.max(0,Math.min(1,v)),kind=m=>m.a.replace(/^\d+층 /,'');
+const boss=m=>/보스 방$|옥좌( [A-Z])?$/.test(m.n);
+const list=(g,a)=>A.filter(m=>m.g==g&&(!a||m.a==a));
+/* 주소: #S 아크 소피아, #F76 층, #H 할로우 전체, #H1~ 지역, 뒤에 /번호가 붙으면 그 맵 */
+let v='S',sel=null,area=null,last=null,open='S',T={x:0,y:0,k:1},box=null;
+const base=m=>m.id=='S'?'S':m.g=='H'?'H'+(AR.indexOf(m.a)+1):m.g,link=m=>'#'+base(m)+(m.id=='S'?'':'/'+m.id);
+
+function menu(){
+ const H=v[0]=='H';$('tA').setAttribute('aria-current',!H);$('tH').setAttribute('aria-current',H);
+ const maps=ms=>`<ul class="lv3">${ms.map(m=>`<li><a href="${link(m)}" data-h="${m.id}"${m.id==sel?' aria-current="true"':''}>${esc(m.n)}</a></li>`).join('')}</ul>`;
+ const it=(h,t,on,sub='')=>`<li><a class="lv1" href="#${h}"${on?' aria-current="true"':''}>${t}</a>${sub}</li>`;
+ $('nav').innerHTML='<ul>'+(H?it('H','전체',v=='H')+AR.map((a,i)=>it('H'+(i+1),`<i class="dot" style="background:${COL[a]}"></i>${sh(a)}`,a==area,a==area?maps(list('H',a)):'')).join(''):
+ it('S','아크 소피아',v=='S')+GR.map(([n,fs])=>{const o=open==n;return `<li><button class="lv1" data-gr="${n}" aria-expanded="${o}"${fs.includes(v)?' data-in':''}>${n}</button>${o?`<ul class="lv2">${fs.map(f=>`<li><a href="#${f}"${f==v?' aria-current="true"':''}>${fln(f)}</a>${f==v?maps(list(f)):''}</li>`).join('')}</ul>`:''}</li>`}).join(''))+'</ul>';
+ $('here').textContent=(v=='S'?'아크 소피아':H?(area?sh(area):'할로우 전체'):fln(v))+(sel!=null?' › '+M[sel].n:'')}
+
+function wrap(s,n){if(s.length<=n)return[s];const o=[''];for(const x of s.split(' ')){if((o.at(-1)+' '+x).length>n&&o.at(-1))o.push(x);else o[o.length-1]=(o.at(-1)+' '+x).trim()}return o.length>2?[o[0],o.slice(1).join(' ')]:o}
+const W=210,IH=150,GX=44,GY=64,narrow=()=>innerWidth<=860;
+/* 카드 하나: 크기를 재고 그린다. m.x, m.y는 배치에서 정한다 */
+function size(m){m.cw=W;m.tl=wrap(m.n,14).length;if(m.img){const k=Math.min((W-28)/m.w,IH/m.h);m.iw=m.w*k;m.ih=m.h*k;m.ch=IH+34+20*m.tl+26}else m.ch=m.id=='S'?64:36+20*m.tl}
+const P=(m,p)=>m.img&&p?[m.x+(W-m.iw)/2+cl(p[0])*m.iw,m.y+18+(IH-m.ih)/2+cl(p[1])*m.ih]:null;
+let names='';
+function card(m,href,sub){
+ const c=m.x+W/2,s=m.id=='S';let h=`<a href="${href}" class="card${boss(m)?' boss':''}${s?' town':''}${m.id==last?' last':''}" data-m="${m.id}"><rect class="k" x="${m.x}" y="${m.y}" width="${W}" height="${m.ch}" rx="${s?32:6}"/>`;
+ if(m.img)h+=`<rect class="scr" x="${m.x+6}" y="${m.y+6}" width="${W-12}" height="${IH+24}" rx="3"/><image href="${m.img}" x="${m.x+(W-m.iw)/2}" y="${m.y+18+(IH-m.ih)/2}" width="${m.iw}" height="${m.ih}"/>`;
+ const y=s?m.y+39:m.y+(m.img?IH+51:24);
+ names+=wrap(m.n,14).map((t,i)=>`<text class="${s?"t":""}" x="${c}" y="${y+i*20}">${esc(t)}</text>`).join('')+(s?'':`<text class="s" x="${c}" y="${m.y+m.ch-10}">${esc(sub)}</text>`);return h+'</a>'}
+const svg=(w,h,s)=>{s+=`<g class="names">${names}</g>`;names='';return `<div class="window sheet"><svg class="flow" viewBox="-12 -12 ${w+24} ${h+24}" style="max-width:${w+24}px">${s}</svg></div>`};
+
+/* 층: 아크 소피아에서 가까운 순서대로 위에서 아래로 놓는다 */
+function floor(){
+ const S=M.S,ms=list(v),ids=new Set(ms.map(m=>m.id)),near=id=>(adj[id]||[]).map(a=>a[0]).filter(o=>ids.has(o)||o=='S');
+ const dep={S:0},rest=new Set(ids),rows=[];let q=['S'],b=0;
+ for(;;){while(q.length){const u=q.shift();for(const o of near(u))if(rest.has(o)){dep[o]=dep[u]+1;rest.delete(o);q.push(o)}}
+  const r=[...rest].filter(i=>near(i).length);if(!r.length)break;b=Math.max(...Object.values(dep))+1;dep[r[0]]=b;rest.delete(r[0]);q=[r[0]]}
+ const alone=[...rest];for(const[i,d]of Object.entries(dep))(rows[d]??=[]).push(i=='S'?i:+i);
+ const pos={},max=narrow()?2:4,out=[];
+ for(const r of rows){const bc=i=>{const n=near(i).filter(o=>o in pos);return n.length?n.reduce((s,o)=>s+pos[o],0)/n.length:9};
+  r.sort((a,c)=>bc(a)-bc(c)||a-c);r.forEach((i,n)=>pos[i]=n-(r.length-1)/2);for(let i=0;i<r.length;i+=max)out.push(r.slice(i,i+max))}
+ const w=Math.max(...out.map(r=>r.length),Math.min(max,alone.length),2)*(W+GX)-GX;let y=0;
+ const put=r=>{const x0=(w-(r.length*(W+GX)-GX))/2;let t=0;r.forEach((i,n)=>{const m=M[i];size(m);m.x=x0+n*(W+GX);m.y=y;t=Math.max(t,m.ch)});y+=t+GY};
+ out.forEach(put);const ya=y;if(alone.length){y+=14;for(let i=0;i<alone.length;i+=max)put(alone.slice(i,i+max))}
+ let c='',ln='';for(const i of['S',...ids])c+=card(M[i],i=='S'?'#S':link(M[i]),kind(M[i]));
+ L.forEach((l,i)=>{const a=M[l.a],e=M[l.b];if(!(ids.has(l.a)||l.a=='S')||!(ids.has(l.b)||l.b=='S'))return;
+  let p=P(a,l.pa),t=P(e,l.pb);const s=Math.abs(a.y-e.y)<1,dn=e.y>a.y;
+  p??=[a.x+W/2,a.y+(s||dn?a.ch:0)];t??=[e.x+W/2,e.y+(s||!dn?e.ch:0)];
+  const d=Math.max(46,Math.abs(t[1]-p[1])/2),z=s?1:dn?1:-1;
+  ln+=`<g class="ln${last!=null&&(l.a==last||l.b==last)?' on':''}" data-a="${l.a}" data-b="${l.b}"><path d="M${p}C${p[0]} ${p[1]+z*d} ${t[0]} ${t[1]+(s?d:-z*d)} ${t}"/><circle cx="${p[0]}" cy="${p[1]}" r="5"/><circle cx="${t[0]}" cy="${t[1]}" r="5"/></g>`});
+ if(alone.length)ln+=`<text class="note" x="${w/2}" y="${ya-4}">연결 정보가 없는 맵</text>`;
+ $('view').innerHTML=`<h2>${fln(v)}</h2>`+svg(w,y-GY,c+ln)}
+
+/* 아크 소피아: 마을 안 장소와 그 연결. 각 층은 "필드" 하나로 묶어 전이문 앞에 잇는다 */
+function town(){
+ const S=M.S,CW=200,CH=64,w=2*CW+80,at=[[.5,1],[0,2],[1,2],[1,3],[1,4]],xy=([c,r])=>[c*(CW+80),r*(CH+70)];
+ const box=(p,t,cls)=>{const[x,y]=xy(p);names+=`<text class="t" x="${x+CW/2}" y="${y+39}">${esc(t)}</text>`;return `<rect class="k" x="${x}" y="${y}" width="${CW}" height="${CH}" rx="${cls?32:6}"/>`};
+ const line=(p,q)=>{const a=xy(p),b=xy(q),s=a[1]==b[1],A=s?[a[0]+CW,a[1]+CH/2]:[a[0]+CW/2,a[1]+CH],B=s?[b[0],b[1]+CH/2]:[b[0]+CW/2,b[1]],y=(A[1]+B[1])/2;return `<g class="ln"><path d="${s?`M${A}L${B}`:`M${A}V${y}H${B[0]}V${B[1]}`}"/><circle cx="${A[0]}" cy="${A[1]}" r="5"/><circle cx="${B[0]}" cy="${B[1]}" r="5"/></g>`};
+ const F=[.5,0],h=`<a href="#${FL[0]}" class="card town">${box(F,'필드',1)}</a>`+S.in.map((n,i)=>`<g class="card spot">${box(at[i],n)}</g>`).join('')+line(F,at[0])+S.ln.map(([i,j])=>line(at[i],at[j])).join('');
+ $('view').innerHTML='<h2>아크 소피아</h2>'+svg(w,xy([0,4])[1]+CH,h)}
+
+/* 맵 하나 */
+function single(){
+ const m=M[sel],g=new Map(),nums=[];let pins='',rows='';
+ for(const[o,pt]of adj[sel]||[]){const e=g.get(o)||[];if(pt)e.push(pt);g.set(o,e)}
+ for(const[o,ps]of g){const ns=[];for(const q of ps){const k=q.join();let i=nums.indexOf(k);if(i<0){nums.push(k);i=nums.length-1;pins+=`<span class="dn" style="left:${cl(q[0])*100}%;top:${cl(q[1])*100}%">${i+1}</span>`}if(!ns.includes(i+1))ns.push(i+1)}
+  const t=M[o];rows+=`<li><a class="go" href="${link(t)}">${ns.map(n=>`<span class="dn">${n}</span>`).join('')||'<span class="dn x">·</span>'}<span>${esc(t.n)}<br><small>${esc(t.a)}</small></span></a></li>`}
+ $('view').innerHTML=`<a class="b back" href="#${v}">← ${v[0]=='H'?(area?sh(area)+' 월드맵':'할로우 전체 지도'):fln(v)+' 전체'}</a><h2>${esc(m.n)}</h2><p class="lead">${esc(m.e)} · ${esc(m.a)}</p>`+
+ `<div class="window pic">${m.img?`<div><img src="${m.img}" alt="${esc(m.n)} 지도" width="${m.w}" height="${m.h}">${pins}</div>`:'<p>지도 그림이 없는 맵입니다.</p>'}</div>`+
+ `<h3>이어지는 맵 ${g.size}곳</h3>`+(rows?`<ul class="gos">${rows}</ul>`:'<p class="lead">연결 정보가 없습니다.</p>')}
+
+let marks=[];
+/* 할로우 월드맵: 끌기, 휠, 두 손가락 확대 */
+function ap(){$('g').setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);const px=Math.max(12,Math.min(9*T.k,20));$('s').style.setProperty('--fs',px/T.k+'px');names2(px)}
+/* 이름은 서로 겹치지 않는 것만 보인다(마지막에 본 맵, 고른 지역이 먼저) */
+function names2(px){const put=[],far=T.k<1.25;
+ for(const e of marks){const m=M[e.dataset.m],w=m.n.length*px*.9+6,x=m.hx*T.k-w/2,y=m.hy*T.k+6*T.k,ok=(!far||m.a==area||m.id==last)&&!put.some(b=>x<b[0]+b[2]&&b[0]<x+w&&Math.abs(y-b[1])<px+3);
+  if(ok)put.push([x,y,w]);e.classList.toggle('nm',ok)}}
+function fit(){const r=$('v').getBoundingClientRect(),[x,y,w,h]=box,k=Math.max(Math.min(r.width/w,r.height/h),w<1920?r.height/1080:0);T={k,x:(r.width-w*k)/2-x*k,y:(r.height-h*k)/2-y*k};lim();ap()}
+function lim(){const r=$('v').getBoundingClientRect(),f=(t,s,n)=>n<=s?(s-n)/2:Math.min(0,Math.max(s-n,t));T.x=f(T.x,r.width,1920*T.k);T.y=f(T.y,r.height,1080*T.k)}
+function zoom(f,cx,cy){const r=$('v').getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const k=Math.max(Math.min(r.width/1920,r.height/1080),Math.min(8,T.k*f));f=k/T.k;T={k,x:cx-(cx-T.x)*f,y:cy-(cy-T.y)*f};lim();ap()}
+function world(){
+ let h=`<image href="${D.bg}" width="1920" height="1080"/>`;
+ for(const l of L){const a=M[l.a],b=M[l.b];if(a.hx==null||b.hx==null)continue;h+=`<path class="hl${area&&(a.a==area||b.a==area)?' on':''}" d="M${a.hx} ${a.hy}L${b.hx} ${b.hy}"/>`}
+ for(const m of A)if(m.hx!=null)h+=`<g class="mk${area&&m.a!=area?' dim':''}${area&&m.a==area?' own':''}${m.id==last?' last':''}" data-m="${m.id}"><title>${esc(m.n)}</title><circle cx="${m.hx}" cy="${m.hy}" r="6" fill="${COL[m.a]}"${m.est?' fill-opacity=".45" stroke-dasharray="3 2" style="stroke:#fff"':''}/><text x="${m.hx}" y="${m.hy+7}" dy="1em">${esc(m.n)}</text></g>`;
+ $('view').innerHTML=`<h2>${area||'할로우 에리어 전체'}</h2><p class="lead">점을 누르면 맵이 열립니다. 점선 테두리는 대략적인 위치입니다.</p><div class="window" id="v"><svg id="s"><g id="g">${h}</g></svg><div id="z"><button class="b" data-z="1.4" aria-label="확대">＋</button><button class="b" data-z=".7" aria-label="축소">－</button><button class="b" data-z="0">전체 보기</button></div></div>`;
+ box=[0,0,1920,1080];const a=area?A.filter(m=>m.a==area&&m.hx!=null):[];
+ if(a.length>1){const X=a.map(m=>m.hx),Y=a.map(m=>m.hy),x=Math.min(...X)-70,y=Math.min(...Y)-50;box=[x,y,Math.max(...X)+70-x,Math.max(...Y)+50-y]}
+ marks=[...document.querySelectorAll('#g .mk')].sort((a,b)=>(b.dataset.m==last)-(a.dataset.m==last)||(M[b.dataset.m].a==area)-(M[a.dataset.m].a==area)||(M[a.dataset.m].est-M[b.dataset.m].est));
+ fit();const s=$('s'),pts=new Map();let dr=null;
+ s.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1)dr={x:e.clientX,y:e.clientY,m:0,t:e.target.closest('[data-m]')};s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+  if(pts.size==2){const D2=()=>{const a=[...pts.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])},d0=D2();pts.set(e.pointerId,n);const b=[...pts.values()],r=s.getBoundingClientRect();if(dr)dr.m=99;zoom(D2()/(d0||1),(b[0][0]+b[1][0])/2-r.left,(b[0][1]+b[1][1])/2-r.top);return}
+  T.x+=n[0]-o[0];T.y+=n[1]-o[1];pts.set(e.pointerId,n);if(dr)dr.m=Math.max(dr.m,Math.hypot(n[0]-dr.x,n[1]-dr.y));lim();ap()};
+ s.onpointerup=s.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size){if(dr&&dr.m<5&&dr.t&&e.type=='pointerup'){const m=M[dr.t.dataset.m];location.hash=link(m)}dr=null}};
+ s.addEventListener('wheel',e=>{e.preventDefault();const r=s.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ $('z').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;if(+b.dataset.z)zoom(+b.dataset.z);else{box=[0,0,1920,1080];fit()}}}
+
+function draw(){box=null;sel!=null?single():v=='S'?town():v[0]=='H'?world():floor()}
+function route(){
+ const[a,b]=location.hash.slice(1).split('/'),was=v+(sel??'');v=a=='S'||a=='H'||FL.includes(a)||/^H[1-8]$/.test(a)?a:'S';
+ area=/^H\d/.test(v)?AR[v.slice(1)-1]:null;sel=b&&M[b]&&b!='S'&&(M[b].g==v||v[0]=='H'&&M[b].g=='H')?+b:null;
+ if(sel!=null)last=sel;else if(last==null||!(M[last].g==v||v[0]=='H'&&M[last].g=='H'))last=null;
+ const g=GR.find(x=>x[1].includes(v));open=g?g[0]:v=='S'?null:open;
+ menu();draw();$('side').classList.remove('open');if(was!=v+(sel??''))scrollTo(0,0);
+ $('nav').querySelector('.lv3 [aria-current]')?.scrollIntoView({block:'nearest'})}
+const hi=(id,on)=>{document.querySelectorAll('#view [data-m]').forEach(e=>e.classList.toggle('hov',on&&e.dataset.m==id));document.querySelectorAll('#view .ln').forEach(e=>e.classList.toggle('hov',on&&(e.dataset.a==id||e.dataset.b==id)))};
+for(const t of['mouseover','mouseout'])document.addEventListener(t,e=>{const x=e.target.closest?.('[data-h],.card');if(x)hi(x.dataset.h||x.dataset.m,t=='mouseover')});
+$('nav').onclick=e=>{const b=e.target.closest('[data-gr]');if(b){open=open==b.dataset.gr?null:b.dataset.gr;menu()}};
+$('here').onclick=()=>$('side').classList.toggle('open');
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),r=$('res');if(!q){r.style.display='none';return}
+ const h=A.filter(m=>(m.n+' '+m.e+' '+m.a+' '+(m.in||'')+' '+m.id).toLowerCase().includes(q)).slice(0,60);
+ r.innerHTML=h.map(m=>`<a href="${link(m)}">${esc(m.n)}<br><small>${esc(m.a)} · ${esc(m.e)}</small></a>`).join('')||'<p>찾는 맵이 없습니다.</p>';r.style.display='block'};
+document.addEventListener('click',e=>{if(!e.target.closest('.sw')||e.target.closest('#res a'))$('res').style.display='none'});
+let rw=innerWidth;addEventListener('resize',()=>{if(box)fit();else if(rw!=innerWidth&&sel==null)draw();rw=innerWidth});
+addEventListener('hashchange',route);route();
+  </script>
+</body>
+</html>
